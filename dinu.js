@@ -1,129 +1,5 @@
-// ======================================
-// DINU & SANU ♡
-// COMPLETE JAVASCRIPT
-// ======================================
-
-// ======================================
-// 1. PASSWORD PROTECTION
-// ======================================
-
 const correctPassword = "sd0812";
-
-const splash = document.getElementById("splash");
-const mainContent = document.getElementById("mainContent");
-const passwordInput = document.getElementById("passwordInput");
-const enterBtn = document.getElementById("enterBtn");
-const passwordError = document.getElementById("passwordError");
-
-function checkPassword() {
-    const enteredPassword = passwordInput.value;
-
-    if (enteredPassword === correctPassword) {
-        passwordError.classList.remove("show");
-        splash.classList.add("hide");
-        mainContent.style.display = "block";
-        passwordInput.value = "";
-        window.scrollTo(0, 0);
-        maybeShowSpecialAd();
-    } else {
-        passwordError.classList.add("show");
-        passwordInput.value = "";
-        passwordInput.focus();
-    }
-}
-
-enterBtn.addEventListener("click", checkPassword);
-
-passwordInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        checkPassword();
-    }
-});
-
-// ======================================
-// 2. LOVE COUNTER ♡
-// ======================================
-
-// Relationship starting date: August 12, 2025
 const startDate = new Date(2025, 7, 12);
-
-function updateLoveCounter() {
-    const today = new Date();
-    const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const counter = document.getElementById("loveCounter");
-    const totalDaysText = document.getElementById("totalDaysText");
-
-    if (now < startDate) {
-        const daysLeft = Math.ceil((startDate - now) / 86400000);
-        counter.innerHTML = `
-            <div class="counter-unit-box">
-                <span class="c-num">${daysLeft}</span>
-                <span class="c-label">${daysLeft === 1 ? "Day Left" : "Days Left"}</span>
-            </div>
-        `;
-        if (totalDaysText) {
-            totalDaysText.textContent = `${daysLeft} ${daysLeft === 1 ? "day" : "days"} until our beginning`;
-        }
-        return;
-    }
-
-    const totalDays = Math.floor((now - startDate) / 86400000);
-
-    let years = now.getFullYear() - startDate.getFullYear();
-    let months = now.getMonth() - startDate.getMonth();
-    let days = now.getDate() - startDate.getDate();
-
-    if (days < 0) {
-        months--;
-        const previousMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-        days += previousMonthDays;
-    }
-
-    if (months < 0) {
-        years--;
-        months += 12;
-    }
-
-    let html = "";
-
-    if (years > 0) {
-        html += `
-            <div class="counter-unit-box">
-                <span class="c-num">${String(years).padStart(2, "0")}</span>
-                <span class="c-label">${years === 1 ? "Year" : "Years"}</span>
-            </div>
-        `;
-    }
-
-    if (months > 0 || years > 0) {
-        html += `
-            <div class="counter-unit-box">
-                <span class="c-num">${String(months).padStart(2, "0")}</span>
-                <span class="c-label">${months === 1 ? "Month" : "Months"}</span>
-            </div>
-        `;
-    }
-
-    html += `
-        <div class="counter-unit-box">
-            <span class="c-num">${String(days).padStart(2, "0")}</span>
-            <span class="c-label">${days === 1 ? "Day" : "Days"}</span>
-        </div>
-    `;
-
-    counter.innerHTML = html;
-
-    if (totalDaysText) {
-        totalDaysText.textContent = `Total: ${totalDays.toLocaleString()} ${totalDays === 1 ? "day" : "days"} together ♡`;
-    }
-}
-
-updateLoveCounter();
-setInterval(updateLoveCounter, 60000);
-
-// ======================================
-// 2B. SPECIAL DAYS EFFECTS & AD POPUP
-// ======================================
 
 // Preview keys: "01-01", "02-11", "02-14", "05-25", "08-12", or null for live date
 const TEST_SPECIAL_KEY = null;
@@ -135,7 +11,7 @@ const SPECIAL_DAYS = {
         title: "Happy New Year!",
         subtitle: "A brand new year of love, dreams, and memories for Dinu & Sanu.",
         message: "Happy New Year, Dinu & Sanu!",
-        particles: ["🎆", "✨", "🥂", "🎇", "✧"]
+        particles: ["🎆", "✨", "🥂", "✧"]
     },
     "02-11": {
         image: "sanu.png",
@@ -143,7 +19,7 @@ const SPECIAL_DAYS = {
         title: "Happy Birthday Sanu!",
         subtitle: "Wishing the sweetest day to our favorite person.",
         message: "Happy Birthday Sanu! ♡",
-        particles: ["🎂", "🎀", "💖", "✨", "🌸"]
+        particles: ["🎂", "🎀", "💖", "🌸"]
     },
     "02-14": {
         image: "valentine.png",
@@ -151,7 +27,7 @@ const SPECIAL_DAYS = {
         title: "Happy Valentine's Day!",
         subtitle: "Every day feels like Valentine's with you.",
         message: "Happy Valentine's Day!",
-        particles: ["💘", "❤️", "💕", "🌹", "♡"]
+        particles: ["💘", "❤️", "💕", "♡"]
     },
     "05-25": {
         image: "dinu.png",
@@ -159,7 +35,7 @@ const SPECIAL_DAYS = {
         title: "Happy Birthday Dinu!",
         subtitle: "May your day shine as bright as your heart.",
         message: "Happy Birthday Dinu! ♡",
-        particles: ["🎉", "🎂", "💜", "✨", "🎈"]
+        particles: ["🎉", "🎂", "💜", "✨"]
     },
     "08-12": {
         image: "image.png",
@@ -167,322 +43,243 @@ const SPECIAL_DAYS = {
         title: "Happy Anniversary!",
         subtitle: "Celebrating our love story, today and always.",
         message: "Happy Anniversary, My Love!",
-        particles: ["💍", "💞", "🌹", "✧", "🥂"]
+        particles: ["💍", "💞", "🌹", "✧"]
     }
 };
 
+// 1. PASSWORD
+const splash = document.getElementById("splash");
+const mainContent = document.getElementById("mainContent");
+const passwordInput = document.getElementById("passwordInput");
+const enterBtn = document.getElementById("enterBtn");
+const passwordError = document.getElementById("passwordError");
+
 let activeSpecialConfig = null;
-let specialAdShownThisSession = false;
+let specialAdShown = false;
 
-function openSpecialAd(config) {
-    if (!config) return;
-    const modal = document.getElementById("specialAdModal");
-    const imgEl = document.getElementById("specialAdImage");
-    const titleEl = document.getElementById("specialAdTitle");
-    const subEl = document.getElementById("specialAdSubtitle");
-
-    if (!modal || !imgEl || !titleEl || !subEl) return;
-
-    imgEl.src = config.image;
-    imgEl.alt = config.title;
-    titleEl.textContent = config.title;
-    subEl.textContent = config.subtitle;
-    modal.hidden = false;
-}
-
-function closeSpecialAd() {
-    const modal = document.getElementById("specialAdModal");
-    if (modal) modal.hidden = true;
-}
-
-function maybeShowSpecialAd() {
-    if (activeSpecialConfig && !specialAdShownThisSession) {
-        specialAdShownThisSession = true;
-        setTimeout(() => openSpecialAd(activeSpecialConfig), 350);
+function checkPassword() {
+    if (passwordInput.value === correctPassword) {
+        passwordError.classList.remove("show");
+        splash.classList.add("hide");
+        mainContent.style.display = "block";
+        passwordInput.value = "";
+        window.scrollTo(0, 0);
+        if (activeSpecialConfig && !specialAdShown) {
+            specialAdShown = true;
+            setTimeout(() => openSpecialAd(activeSpecialConfig), 300);
+        }
+    } else {
+        passwordError.classList.add("show");
+        passwordInput.value = "";
+        passwordInput.focus();
     }
 }
 
-function applySpecialDayEffect() {
-    const now = new Date();
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const dd = String(now.getDate()).padStart(2, "0");
-    const key = TEST_SPECIAL_KEY || `${mm}-${dd}`;
-    const config = SPECIAL_DAYS[key] || null;
-    activeSpecialConfig = config;
+enterBtn.addEventListener("click", checkPassword);
+passwordInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") checkPassword();
+});
 
-    const banner = document.getElementById("specialBanner");
-    const iconEl = document.getElementById("specialIcon");
-    const textEl = document.getElementById("specialText");
-    const layer = document.getElementById("specialEffectLayer");
+// 2. COUNTER
+function updateLoveCounter() {
+    const today = new Date();
+    const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const counter = document.getElementById("loveCounter");
+    const totalDaysText = document.getElementById("totalDaysText");
 
-    if (layer) layer.innerHTML = "";
-
-    if (!config) {
-        if (banner) banner.hidden = true;
+    if (now < startDate) {
+        const left = Math.ceil((startDate - now) / 86400000);
+        counter.innerHTML = `<div class="counter-unit-box"><span class="c-num">${left}</span><span class="c-label">Days Left</span></div>`;
+        totalDaysText.textContent = `${left} days until our beginning`;
         return;
     }
 
-    if (banner && iconEl && textEl) {
-        iconEl.textContent = config.icon;
-        textEl.textContent = config.message;
-        banner.hidden = false;
+    const totalDays = Math.floor((now - startDate) / 86400000);
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+
+    if (days < 0) {
+        months--;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    }
+    if (months < 0) {
+        years--;
+        months += 12;
     }
 
-    if (!layer) return;
+    let html = "";
+    if (years > 0) html += `<div class="counter-unit-box"><span class="c-num">${String(years).padStart(2, "0")}</span><span class="c-label">${years === 1 ? "Year" : "Years"}</span></div>`;
+    if (months > 0 || years > 0) html += `<div class="counter-unit-box"><span class="c-num">${String(months).padStart(2, "0")}</span><span class="c-label">${months === 1 ? "Month" : "Months"}</span></div>`;
+    html += `<div class="counter-unit-box"><span class="c-num">${String(days).padStart(2, "0")}</span><span class="c-label">${days === 1 ? "Day" : "Days"}</span></div>`;
 
-    const count = 28;
-    for (let i = 0; i < count; i++) {
+    counter.innerHTML = html;
+    totalDaysText.textContent = `Total: ${totalDays.toLocaleString()} ${totalDays === 1 ? "day" : "days"} together ♡`;
+}
+updateLoveCounter();
+
+// 3. SPECIAL DAYS & AD
+function openSpecialAd(cfg) {
+    if (!cfg) return;
+    document.getElementById("specialAdImage").src = cfg.image;
+    document.getElementById("specialAdTitle").textContent = cfg.title;
+    document.getElementById("specialAdSubtitle").textContent = cfg.subtitle;
+    document.getElementById("specialAdModal").hidden = false;
+}
+
+function closeSpecialAd() {
+    document.getElementById("specialAdModal").hidden = true;
+}
+
+function applySpecialDay() {
+    const now = new Date();
+    const key = TEST_SPECIAL_KEY || `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const cfg = SPECIAL_DAYS[key] || null;
+    activeSpecialConfig = cfg;
+
+    const banner = document.getElementById("specialBanner");
+    const layer = document.getElementById("specialEffectLayer");
+    layer.innerHTML = "";
+
+    if (!cfg) {
+        banner.hidden = true;
+        return;
+    }
+
+    document.getElementById("specialIcon").textContent = cfg.icon;
+    document.getElementById("specialText").textContent = cfg.message;
+    banner.hidden = false;
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 12; i++) {
         const el = document.createElement("span");
         el.className = "special-particle";
-        el.textContent = config.particles[i % config.particles.length];
-
-        const left = Math.random() * 100;
-        const duration = 6 + Math.random() * 7;
-        const delay = -(Math.random() * duration);
-        const size = 16 + Math.random() * 16;
-        const drift = (Math.random() - 0.5) * 140;
-        const spin = (Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 360);
-
-        el.style.left = `${left}%`;
-        el.style.fontSize = `${size}px`;
-        el.style.animationDuration = `${duration}s`;
-        el.style.animationDelay = `${delay}s`;
-        el.style.setProperty("--drift", `${drift}px`);
-        el.style.setProperty("--spin", `${spin}deg`);
-
-        layer.appendChild(el);
+        el.textContent = cfg.particles[i % cfg.particles.length];
+        const dur = 7 + (i % 5) * 1.5;
+        el.style.left = `${(i * 8.3) % 96}%`;
+        el.style.fontSize = `${18 + (i % 3) * 5}px`;
+        el.style.animationDuration = `${dur}s`;
+        el.style.animationDelay = `${-(i * 1.1)}s`;
+        frag.appendChild(el);
     }
+    layer.appendChild(frag);
 }
+applySpecialDay();
 
-document.getElementById("closeSpecialAd")?.addEventListener("click", closeSpecialAd);
-document.getElementById("specialAdAction")?.addEventListener("click", closeSpecialAd);
-document.getElementById("openSpecialAdBtn")?.addEventListener("click", () => {
-    openSpecialAd(activeSpecialConfig);
-});
-document.getElementById("specialAdModal")?.addEventListener("click", (event) => {
-    if (event.target.id === "specialAdModal") closeSpecialAd();
-});
+document.getElementById("closeSpecialAd").addEventListener("click", closeSpecialAd);
+document.getElementById("specialAdAction").addEventListener("click", closeSpecialAd);
+document.getElementById("openSpecialAdBtn").addEventListener("click", () => openSpecialAd(activeSpecialConfig));
 
-applySpecialDayEffect();
-
-// ======================================
-// 3. PHOTO GALLERY
-// ======================================
-
+// 4. PHOTOS (IndexedDB)
 const photoInput = document.getElementById("photoInput");
 const gallery = document.getElementById("gallery");
+let db, photoURLs = [];
 
-let db;
-let photoURLs = [];
-
-function openPhotoDatabase() {
+function openPhotoDB() {
     return new Promise((resolve, reject) => {
-        const request = indexedDB.open("DinuLoveGallery", 1);
-
-        request.onupgradeneeded = (event) => {
-            const database = event.target.result;
-            if (!database.objectStoreNames.contains("photos")) {
-                database.createObjectStore("photos", {
-                    keyPath: "id",
-                    autoIncrement: true
-                });
+        const req = indexedDB.open("DinuLoveGallery", 1);
+        req.onupgradeneeded = (e) => {
+            if (!e.target.result.objectStoreNames.contains("photos")) {
+                e.target.result.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
             }
         };
-
-        request.onsuccess = () => {
-            db = request.result;
-            resolve(db);
-        };
-
-        request.onerror = () => reject(request.error);
-    });
-}
-
-function savePhoto(blob) {
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction("photos", "readwrite");
-        const request = transaction.objectStore("photos").add({
-            image: blob,
-            date: new Date().toISOString()
-        });
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-    });
-}
-
-function getAllPhotos() {
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction("photos", "readonly");
-        const request = transaction.objectStore("photos").getAll();
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-    });
-}
-
-function deletePhoto(id) {
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction("photos", "readwrite");
-        const request = transaction.objectStore("photos").delete(id);
-        request.onsuccess = () => resolve();
-        request.onerror = () => reject(request.error);
+        req.onsuccess = () => { db = req.result; resolve(db); };
+        req.onerror = () => reject(req.error);
     });
 }
 
 function renderGallery(photos) {
-    photoURLs.forEach((url) => URL.revokeObjectURL(url));
+    photoURLs.forEach((u) => URL.revokeObjectURL(u));
     photoURLs = [];
     gallery.innerHTML = "";
 
-    if (photos.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-
-        const symbol = document.createElement("span");
-        symbol.textContent = "♡";
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent = "Our memories will appear here.";
-
-        empty.appendChild(symbol);
-        empty.appendChild(paragraph);
-        gallery.appendChild(empty);
+    if (!photos.length) {
+        gallery.innerHTML = `<div class="empty"><span>♡</span><p>Our memories will appear here.</p></div>`;
         return;
     }
 
-    photos.forEach((photo) => {
+    const frag = document.createDocumentFragment();
+    photos.forEach((p) => {
         const card = document.createElement("div");
         card.className = "photo-card";
-
         const img = document.createElement("img");
-        const url = URL.createObjectURL(photo.image);
+        const url = URL.createObjectURL(p.image);
         photoURLs.push(url);
         img.src = url;
         img.alt = "Dinu and Sanu memory";
+        img.loading = "lazy";
 
-        const remove = document.createElement("button");
-        remove.className = "delete-photo";
-        remove.textContent = "×";
-        remove.setAttribute("aria-label", "Delete photo");
+        const btn = document.createElement("button");
+        btn.className = "delete-photo";
+        btn.textContent = "×";
+        btn.onclick = async () => {
+            if (!confirm("Delete this memory?")) return;
+            const tx = db.transaction("photos", "readwrite");
+            tx.objectStore("photos").delete(p.id);
+            tx.oncomplete = loadGallery;
+        };
 
-        remove.addEventListener("click", async () => {
-            if (confirm("Delete this memory?")) {
-                await deletePhoto(photo.id);
-                loadGallery();
-            }
-        });
-
-        card.appendChild(img);
-        card.appendChild(remove);
-        gallery.appendChild(card);
+        card.append(img, btn);
+        frag.appendChild(card);
     });
+    gallery.appendChild(frag);
 }
 
-async function loadGallery() {
-    const photos = await getAllPhotos();
-    renderGallery(photos);
+function loadGallery() {
+    const tx = db.transaction("photos", "readonly");
+    const req = tx.objectStore("photos").getAll();
+    req.onsuccess = () => renderGallery(req.result);
 }
 
-photoInput.addEventListener("change", async (event) => {
-    const files = Array.from(event.target.files);
-
-    for (const file of files) {
-        if (!file.type.startsWith("image/")) continue;
-        try {
-            await savePhoto(file);
-        } catch {
-            alert("Could not save photo. Browser storage may be full.");
-            break;
-        }
-    }
-
-    await loadGallery();
-    photoInput.value = "";
+photoInput.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files).filter((f) => f.type.startsWith("image/"));
+    if (!files.length) return;
+    const tx = db.transaction("photos", "readwrite");
+    const store = tx.objectStore("photos");
+    files.forEach((file) => store.add({ image: file, date: new Date().toISOString() }));
+    tx.oncomplete = () => { loadGallery(); photoInput.value = ""; };
 });
 
-// ======================================
-// 4. SPECIAL MESSAGES
-// ======================================
+openPhotoDB().then(loadGallery).catch(() => {
+    gallery.textContent = "Gallery storage is unavailable in this browser.";
+});
 
+// 5. NOTES
 const messageInput = document.getElementById("messageInput");
 const saveMessage = document.getElementById("saveMessage");
 const messagesContainer = document.getElementById("messages");
-
-let messages = [];
-
-try {
-    messages = JSON.parse(localStorage.getItem("dinuLoveMessages") || "[]");
-    if (!Array.isArray(messages)) messages = [];
-} catch {
-    messages = [];
-}
+let messages = JSON.parse(localStorage.getItem("dinuLoveMessages") || "[]");
 
 function displayMessages() {
     messagesContainer.innerHTML = "";
-
-    messages.forEach((message, index) => {
+    messages.forEach((m, i) => {
         const card = document.createElement("div");
         card.className = "message-card";
-
-        const text = document.createElement("p");
-        text.textContent = message.text;
-
-        const date = document.createElement("small");
-        date.textContent = message.date;
-
-        const remove = document.createElement("button");
-        remove.className = "delete-message";
-        remove.textContent = "Delete note";
-
-        remove.addEventListener("click", () => {
-            if (confirm("Delete this note?")) {
-                messages.splice(index, 1);
-                saveMessages();
-            }
-        });
-
-        card.appendChild(text);
-        card.appendChild(date);
-        card.appendChild(remove);
+        const p = document.createElement("p");
+        p.textContent = m.text;
+        const small = document.createElement("small");
+        small.textContent = m.date;
+        const del = document.createElement("button");
+        del.className = "delete-message";
+        del.textContent = "Delete note";
+        del.onclick = () => {
+            if (!confirm("Delete this note?")) return;
+            messages.splice(i, 1);
+            localStorage.setItem("dinuLoveMessages", JSON.stringify(messages));
+            displayMessages();
+        };
+        card.append(p, small, del);
         messagesContainer.appendChild(card);
     });
 }
 
-function saveMessages() {
-    localStorage.setItem("dinuLoveMessages", JSON.stringify(messages));
-    displayMessages();
-}
-
 saveMessage.addEventListener("click", () => {
     const text = messageInput.value.trim();
-
-    if (!text) {
-        alert("Please write a little note first.");
-        return;
-    }
-
-    messages.unshift({
-        text: text,
-        date: new Date().toLocaleString()
-    });
-
-    try {
-        saveMessages();
-        messageInput.value = "";
-    } catch {
-        messages.shift();
-        alert("Could not save note. Storage may be full.");
-    }
+    if (!text) return alert("Please write a little note first.");
+    messages.unshift({ text, date: new Date().toLocaleString() });
+    localStorage.setItem("dinuLoveMessages", JSON.stringify(messages));
+    messageInput.value = "";
+    displayMessages();
 });
 
 displayMessages();
-
-// ======================================
-// 5. INITIALIZE DATABASE
-// ======================================
-
-openPhotoDatabase()
-    .then(loadGallery)
-    .catch((error) => {
-        console.error("Gallery database error:", error);
-        gallery.textContent = "Gallery storage is unavailable in this browser.";
-    });

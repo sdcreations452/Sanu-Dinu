@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fce7f0">
+
+    <title>Dinu & Sanu ♡</title>
+
+    <link rel="stylesheet" href="dinu.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- PASSWORD SPLASH SCREEN -->
+    <div id="splash">
+
+        <div class="splash-content">
+
+            <div class="top-decoration">✧･ﾟ: *✧･ﾟ</div>
+
+            <div class="splash-heart">♡</div>
+
+            <p class="welcome-label">A LITTLE WORLD OF TWO</p>
+
+            <h1>Dinu & Sanu</h1>
+
+            <p class="splash-description">
+                Two hearts, one beautiful story.
+            </p>
+
+            <div class="password-box">
+
+                <label for="passwordInput">
+                    Enter Our Secret Password
+                </label>
+
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Enter password..."
+                    autocomplete="off"
+                >
+
+                <button id="enterBtn">
+                    Enter Our World ♡
+                </button>
+
+                <p id="passwordError">
+                    Incorrect password. Try again.
+                </p>
+
+            </div>
+
+            <div class="bottom-decoration">
+                Made with love, for us.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainContent">
+
+        <!-- THEME BUTTON -->
+        <div class="theme-control">
+
+            <button id="themeToggle">
+                ☾ Dark Mode
+            </button>
+
+        </div>
+
+
+        <!-- HERO -->
+        <header class="hero">
+
+            <div class="floating floating-one">✧</div>
+            <div class="floating floating-two">♡</div>
+            <div class="floating floating-three">✿</div>
+
+            <p class="small-title">
+                OUR LITTLE UNIVERSE
+            </p>
+
+            <h1>Dinu & Sanu</h1>
+
+            <p class="subtitle">
+                Two hearts. One journey. Endless memories.
+            </p>
+
+            <div class="date-box">
+
+                <span>OUR LOVE STORY BEGAN</span>
+
+                <h2>12 . 08 . 2025</h2>
+
+                <p>And every day is a new chapter.</p>
+
+            </div>
+
+            <div class="hero-decoration">
+                ✧ ♡ ✧
+            </div>
+
+        </header>
+
+
+        <!-- LOVE COUNTER -->
+        <section class="section">
+
+            <div class="section-symbol">♡</div>
+
+            <h2>Our Journey Together</h2>
+
+            <p class="description">
+                Every moment with you is a memory worth keeping.
+            </p>
+
+            <div class="counter-box">
+
+                <div class="counter-decoration">✧</div>
+
+                <div id="loveCounter">
+                    Loading...
+                </div>
+
+                <p>Since we became a couple ♡</p>
+
+                <div class="counter-footer">
+                    OUR STORY IS MY FAVORITE
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PHOTO GALLERY -->
+        <section class="section">
+
+            <div class="section-symbol">✿</div>
+
+            <h2>Our Memories</h2>
+
+            <p class="description">
+                Little moments, unforgettable memories.
+            </p>
+
+            <a href="dinu-gallery.html" class="gallery-link">
+  <span>♡</span>
+  Enter Our Gallery
+  <span>✧</span>
+</a>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <div id="gallery" class="gallery">
+
+                <div class="empty">
+                    <span>♡</span>
+                    <p>Our memories will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPECIAL MESSAGES -->
+        <section class="section">
+
+            <div class="section-symbol">✉</div>
+
+            <h2>Our Little Notes</h2>
+
+            <p class="description">
+                Words that make our hearts happy.
+            </p>
+
+            <div class="message-input-box">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Write something special for each other..."
+                    maxlength="2000"
+                ></textarea>
+
+                <button id="saveMessage" class="upload-btn">
+                    Save Our Note ♡
+                </button>
+
+            </div>
+
+            <div id="messages"></div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <div class="footer-decoration">
+                ✧ ♡ ✧
+            </div>
+
+            <h2>Dinu & Sanu</h2>
+
+            <p>
+                My favorite place is wherever we are together.
+            </p>
+
+            <div class="footer-heart">♡</div>
+
+            <p class="copyright">
+                A little world made for two.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="dinu.js"></script>
+
+</body>
+</html>

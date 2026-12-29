@@ -36,6 +36,7 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .photo-details{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .photo-title{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .photo-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--text-muted);font-size:.78rem}
+.delete-photo-btn{background:#e11d4820;color:#fecdd3;border:1px solid #e11d4855;border-radius:8px;padding:8px 10px;font-weight:600;font-size:.82rem;cursor:pointer;width:100%}.delete-photo-btn:hover{background:#e11d4840;border-color:#fb7185}.delete-photo-btn:disabled{opacity:.55;cursor:wait}
 .empty-state{text-align:center;padding:70px 20px;background:var(--bg-card);border:1px dashed var(--border-color);border-radius:16px;color:var(--text-muted)}
 .empty-state h3{color:var(--text-main);margin-bottom:8px;font-size:1.2rem}
 .modal-backdrop{position:fixed;inset:0;background:#07020add;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
@@ -225,6 +226,12 @@ function renderGallery() {
     date.textContent=new Date(photo.created_at).toLocaleDateString();
     meta.append(album,date);
     details.append(title,meta);
+    const deleteButton=document.createElement("button");
+    deleteButton.className="delete-photo-btn";
+    deleteButton.type="button";
+    deleteButton.textContent="🗑 Delete Photo";
+    deleteButton.onclick=()=>deletePhoto(photo,deleteButton);
+    details.appendChild(deleteButton);
     card.append(wrapper,details);
     container.appendChild(card);
   });
@@ -307,6 +314,40 @@ async function handleSavePhotos() {
     alert(`Could not save the photo. ${error.message || "Please check Supabase table and Storage policies."}`);
   } finally {
     button.disabled=false;
+  }
+}
+
+async function deletePhoto(photo, button) {
+  const title = photoTitle(photo);
+  if (!confirm(`Delete "${title}" from the shared gallery for everyone? This cannot be undone.`)) return;
+
+  button.disabled = true;
+  button.textContent = "Deleting...";
+  try {
+    // Remove the Storage object only for files stored in our Supabase bucket.
+    const path = String(photo.file_path || "");
+    if (path && !/^https?:\\/\\//i.test(path)) {
+      const { error: storageError } = await supabaseClient.storage.from(BUCKET_NAME).remove([path]);
+      if (storageError) throw storageError;
+    }
+
+    const { error: rowError } = await supabaseClient.from("photos").delete().eq("id", photo.id);
+    if (rowError) throw rowError;
+
+    await loadGallery();
+    // Keep the lightbox index valid if a photo was deleted while browsing.
+    if (document.getElementById("lightboxModal").classList.contains("open")) {
+      if (!currentFilteredPhotos.length) closeModal("lightboxModal");
+      else {
+        lightboxIndex = Math.min(lightboxIndex, currentFilteredPhotos.length - 1);
+        updateLightbox();
+      }
+    }
+  } catch (error) {
+    console.error(error);
+    alert(`Could not delete this photo. ${error.message || "Check Supabase DELETE permissions for the photos table and gallery-photos bucket."}`);
+    button.disabled = false;
+    button.textContent = "🗑 Delete Photo";
   }
 }
 

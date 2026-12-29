@@ -21,8 +21,75 @@
       window.location.replace("index.html");
     }
   </script>
+
+  <!-- Background Image & Falling Hearts Styles -->
+  <style>
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Background Image with Low Opacity */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://i.ibb.co/pjyTG8F7/1798533901556.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.22; /* පින්තූරයේ පැහැදිලි බව (0.1 සිට 0.5 අතර වෙනස් කර බලන්න) */
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Falling Hearts Container */
+    .falling-hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Individual Tiny Heart Style */
+    .tiny-heart {
+      position: absolute;
+      top: -20px;
+      color: #ff6b8b; /* හදවත් වල පාට (අවශ්‍ය නම් #ffffff හෝ #ff4d6d ලෙස වෙනස් කරන්න) */
+      user-select: none;
+      animation: fallSlowly linear forwards;
+    }
+
+    @keyframes fallSlowly {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--max-opacity);
+      }
+      85% {
+        opacity: var(--max-opacity);
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--sway)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Falling Hearts Layer -->
+  <div id="fallingHeartsLayer" class="falling-hearts-container" aria-hidden="true"></div>
 
   <div id="specialEffectLayer" class="special-effect-layer" aria-hidden="true"></div>
 
@@ -112,5 +179,46 @@
   </main>
 
   <script src="dinu.js"></script>
+
+  <!-- Falling Hearts Script -->
+  <script>
+    (function() {
+      const container = document.getElementById('fallingHeartsLayer');
+      const heartSymbols = ['♡', '♥', '❤'];
+
+      function createHeart() {
+        const heart = document.createElement('span');
+        heart.classList.add('tiny-heart');
+        heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+        // ඉතා කුඩා size (8px සිට 14px අතර)
+        const size = Math.random() * 6 + 8;
+        heart.style.fontSize = size + 'px';
+
+        // තිරයේ ඕනෑම තැනකින් පටන් ගැනීමට
+        heart.style.left = Math.random() * 100 + 'vw';
+
+        // හෙමීට වැටීමට (තත්පර 10 සිට 18 අතර කාලයක්)
+        const duration = Math.random() * 8 + 10;
+        heart.style.animationDuration = duration + 's';
+
+        // දෙපැත්තට පැද්දෙන ප්‍රමාණය සහ opacity එක
+        const sway = (Math.random() - 0.5) * 80 + 'px';
+        const maxOpacity = (Math.random() * 0.4 + 0.35).toFixed(2);
+        heart.style.setProperty('--sway', sway);
+        heart.style.setProperty('--max-opacity', maxOpacity);
+
+        container.appendChild(heart);
+
+        // වැටී අවසන් වූ පසු DOM එකෙන් ඉවත් කිරීම
+        setTimeout(() => {
+          heart.remove();
+        }, duration * 1000);
+      }
+
+      // තත්පර 0.9 කට වරක් අලුත් heart එකක් සෑදීම
+      setInterval(createHeart, 900);
+    })();
+  </script>
 </body>
 </html>

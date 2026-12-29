@@ -14,6 +14,9 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .btn-primary:hover{background:var(--gradient-hover);transform:translateY(-1px)}
 .btn-secondary{background:#9333ea26;color:var(--text-main);border:1px solid var(--border-color);padding:10px 14px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-secondary:hover{border-color:var(--pink);background:#ec489933}
+.btn-danger{background:#e11d4826;color:#fda4af;border:1px solid #e11d4866;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,border-color .2s,color .2s}
+.btn-danger:hover:not(:disabled){background:#e11d48;color:#fff;border-color:#fb7185}
+.btn-danger:disabled,.btn-primary:disabled,.btn-secondary:disabled{opacity:.55;cursor:not-allowed}
 .section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding-left:10px;margin-bottom:6px}
 .album-list{list-style:none;display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex-grow:1}
 .album-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--text-muted);font-size:.95rem}
@@ -30,13 +33,17 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .photo-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;overflow:hidden;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
 .photo-card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 10px 25px #9333ea40}
-.photo-wrapper{width:100%;height:200px;overflow:hidden;cursor:pointer;background:#09030c}
+.photo-wrapper{width:100%;height:200px;overflow:hidden;cursor:pointer;background:#09030c;position:relative}
 .photo-wrapper img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .photo-card:hover .photo-wrapper img{transform:scale(1.06)}
-.photo-details{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card-delete-btn{position:absolute;top:10px;right:10px;z-index:2;background:#120519cc;color:#fda4af;border:1px solid #e11d4880;border-radius:8px;padding:6px 9px;font-size:.78rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);opacity:0;transition:opacity .2s,background .2s,color .2s}
+.photo-card:hover .card-delete-btn,.photo-card:focus-within .card-delete-btn{opacity:1}
+.card-delete-btn:hover:not(:disabled){background:#e11d48;color:#fff;border-color:#fb7185}
+.card-delete-btn:disabled{opacity:1;cursor:not-allowed}
+.photo-details{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
 .photo-title{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .photo-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--text-muted);font-size:.78rem}
-.delete-photo-btn{background:#e11d4820;color:#fecdd3;border:1px solid #e11d4855;border-radius:8px;padding:8px 10px;font-weight:600;font-size:.82rem;cursor:pointer;width:100%}.delete-photo-btn:hover{background:#e11d4840;border-color:#fb7185}.delete-photo-btn:disabled{opacity:.55;cursor:wait}
+.photo-actions{display:flex;justify-content:flex-end;margin-top:auto;padding-top:4px}
 .empty-state{text-align:center;padding:70px 20px;background:var(--bg-card);border:1px dashed var(--border-color);border-radius:16px;color:var(--text-muted)}
 .empty-state h3{color:var(--text-main);margin-bottom:8px;font-size:1.2rem}
 .modal-backdrop{position:fixed;inset:0;background:#07020add;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
@@ -51,7 +58,7 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .lightbox-content img{max-width:100%;max-height:78vh;border-radius:12px;border:2px solid var(--border-color);box-shadow:0 10px 40px #ec48994d}
 .lightbox-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:var(--bg-card);padding:10px 16px;border-radius:30px;border:1px solid var(--border-color)}
 .status{font-size:.85rem;color:var(--text-muted);min-height:18px}.small-note{font-size:.78rem;color:var(--text-muted);line-height:1.45}
-@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border-color);padding:18px 14px}.main{padding:20px}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.photo-wrapper{height:155px}.search-box{width:100%}.header-actions{width:100%}}
+@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border-color);padding:18px 14px}.main{padding:20px}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.photo-wrapper{height:155px}.search-box{width:100%}.header-actions{width:100%}.card-delete-btn{opacity:1}}
 </style>
 </head>
 <body>
@@ -91,17 +98,18 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 
 <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)closeModal('lightboxModal')">
  <div class="lightbox-content"><img id="lightboxImg" src="" alt="Preview">
-  <div class="lightbox-bar"><button class="btn-secondary" onclick="navigateLightbox(-1)">❮ Prev</button><span id="lightboxCaption" style="font-weight:600"></span><button class="btn-secondary" onclick="navigateLightbox(1)">Next ❯</button><button class="btn-secondary" onclick="closeModal('lightboxModal')">✕ Close</button></div>
+  <div class="lightbox-bar">
+    <button class="btn-secondary" onclick="navigateLightbox(-1)">❮ Prev</button>
+    <span id="lightboxCaption" style="font-weight:600"></span>
+    <button class="btn-secondary" onclick="navigateLightbox(1)">Next ❯</button>
+    <button class="btn-danger" id="lightboxDeleteBtn" onclick="deleteLightboxPhoto()">🗑️ Delete</button>
+    <button class="btn-secondary" onclick="closeModal('lightboxModal')">✕ Close</button>
+  </div>
  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// ============================================================
-// 1) ADD YOUR SUPABASE PROJECT URL AND PUBLISHABLE KEY BELOW.
-// Use the Project URL and sb_publishable_... key only.
-// NEVER put a service_role / secret key in this public HTML.
-// ============================================================
 const SUPABASE_URL = "https://wizostrzydjcvbbaciev.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_avTEVuD7Vm8YAWOWfOifkA_UGTsy9If";
 const BUCKET_NAME = "gallery-photos";
@@ -114,15 +122,19 @@ let currentAlbumName = "all";
 let currentFilteredPhotos = [];
 let lightboxIndex = 0;
 let pendingAlbumName = "";
+const deletingIds = new Set();
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>'"]/g, ch => ({
     "&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"
   }[ch]));
 }
+function isExternalUrl(path) {
+  return /^https?:\/\//i.test(String(path || ""));
+}
 function safeImageUrl(photo) {
   const path = String(photo.file_path || "");
-  if (/^https?:\/\//i.test(path)) return path;
+  if (isExternalUrl(path)) return path;
   const { data } = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(path);
   return data.publicUrl;
 }
@@ -201,23 +213,41 @@ function renderGallery() {
   container.style.display="grid";
   container.innerHTML="";
   currentFilteredPhotos.forEach((photo,index)=>{
+    const isDeleting = deletingIds.has(photo.id);
     const card=document.createElement("article");
     card.className="photo-card";
+
+    const wrapper=document.createElement("div");
+    wrapper.className="photo-wrapper";
+    wrapper.onclick=()=>openLightbox(index);
+
     const img=document.createElement("img");
     img.src=safeImageUrl(photo);
     img.alt=photoTitle(photo);
     img.loading="lazy";
     img.onerror=()=>{img.alt="Image unavailable";};
-    const wrapper=document.createElement("div");
-    wrapper.className="photo-wrapper";
-    wrapper.onclick=()=>openLightbox(index);
-    wrapper.appendChild(img);
+
+    const overlayDelBtn=document.createElement("button");
+    overlayDelBtn.type="button";
+    overlayDelBtn.className="card-delete-btn";
+    overlayDelBtn.disabled=isDeleting;
+    overlayDelBtn.title="Delete photo";
+    overlayDelBtn.textContent=isDeleting?"Deleting...":"🗑️ Delete";
+    overlayDelBtn.onclick=(e)=>{
+      e.stopPropagation();
+      deletePhoto(photo);
+    };
+
+    wrapper.append(img, overlayDelBtn);
+
     const details=document.createElement("div");
     details.className="photo-details";
+
     const title=document.createElement("div");
     title.className="photo-title";
     title.textContent=photoTitle(photo);
     title.title=photoTitle(photo);
+
     const meta=document.createElement("div");
     meta.className="photo-meta";
     const album=document.createElement("span");
@@ -225,16 +255,72 @@ function renderGallery() {
     const date=document.createElement("span");
     date.textContent=new Date(photo.created_at).toLocaleDateString();
     meta.append(album,date);
-    details.append(title,meta);
-    const deleteButton=document.createElement("button");
-    deleteButton.className="delete-photo-btn";
-    deleteButton.type="button";
-    deleteButton.textContent="🗑 Delete Photo";
-    deleteButton.onclick=()=>deletePhoto(photo,deleteButton);
-    details.appendChild(deleteButton);
+
+    const actions=document.createElement("div");
+    actions.className="photo-actions";
+    const delBtn=document.createElement("button");
+    delBtn.type="button";
+    delBtn.className="btn-danger";
+    delBtn.disabled=isDeleting;
+    delBtn.textContent=isDeleting?"Deleting...":"🗑️ Delete";
+    delBtn.onclick=()=>deletePhoto(photo);
+    actions.appendChild(delBtn);
+
+    details.append(title,meta,actions);
     card.append(wrapper,details);
     container.appendChild(card);
   });
+}
+
+async function deletePhoto(photo) {
+  if (!photo || deletingIds.has(photo.id)) return;
+  const confirmed = confirm(`"${photoTitle(photo)}" photo එක ස්ථිරවම delete කරන්නද?`);
+  if (!confirmed) return;
+
+  deletingIds.add(photo.id);
+  renderGallery();
+  const lightboxDelBtn = document.getElementById("lightboxDeleteBtn");
+  if (lightboxDelBtn) lightboxDelBtn.disabled = true;
+
+  try {
+    const filePath = String(photo.file_path || "");
+    if (filePath && !isExternalUrl(filePath)) {
+      const { error: storageError } = await supabaseClient.storage
+        .from(BUCKET_NAME)
+        .remove([filePath]);
+      if (storageError) throw storageError;
+    }
+
+    const { error: dbError } = await supabaseClient
+      .from("photos")
+      .delete()
+      .eq("id", photo.id);
+    if (dbError) throw dbError;
+
+    const wasLightboxOpen = document.getElementById("lightboxModal").classList.contains("open");
+    await loadGallery();
+
+    if (wasLightboxOpen) {
+      if (!currentFilteredPhotos.length) {
+        closeModal("lightboxModal");
+      } else {
+        lightboxIndex = Math.min(lightboxIndex, currentFilteredPhotos.length - 1);
+        updateLightbox();
+      }
+    }
+  } catch (error) {
+    console.error("Delete failed:", error);
+    alert(`Delete කරන්න බැරි වුණා: ${error.message || "Supabase DELETE policy එක පරීක්ෂා කරන්න."}`);
+  } finally {
+    deletingIds.delete(photo.id);
+    renderGallery();
+    if (lightboxDelBtn) lightboxDelBtn.disabled = false;
+  }
+}
+
+function deleteLightboxPhoto() {
+  const photo = currentFilteredPhotos[lightboxIndex];
+  if (photo) deletePhoto(photo);
 }
 
 function openAlbumModal() {
@@ -317,40 +403,6 @@ async function handleSavePhotos() {
   }
 }
 
-async function deletePhoto(photo, button) {
-  const title = photoTitle(photo);
-  if (!confirm(`Delete "${title}" from the shared gallery for everyone? This cannot be undone.`)) return;
-
-  button.disabled = true;
-  button.textContent = "Deleting...";
-  try {
-    // Remove the Storage object only for files stored in our Supabase bucket.
-    const path = String(photo.file_path || "");
-    if (path && !/^https?:\\/\\//i.test(path)) {
-      const { error: storageError } = await supabaseClient.storage.from(BUCKET_NAME).remove([path]);
-      if (storageError) throw storageError;
-    }
-
-    const { error: rowError } = await supabaseClient.from("photos").delete().eq("id", photo.id);
-    if (rowError) throw rowError;
-
-    await loadGallery();
-    // Keep the lightbox index valid if a photo was deleted while browsing.
-    if (document.getElementById("lightboxModal").classList.contains("open")) {
-      if (!currentFilteredPhotos.length) closeModal("lightboxModal");
-      else {
-        lightboxIndex = Math.min(lightboxIndex, currentFilteredPhotos.length - 1);
-        updateLightbox();
-      }
-    }
-  } catch (error) {
-    console.error(error);
-    alert(`Could not delete this photo. ${error.message || "Check Supabase DELETE permissions for the photos table and gallery-photos bucket."}`);
-    button.disabled = false;
-    button.textContent = "🗑 Delete Photo";
-  }
-}
-
 function openLightbox(index) {
   lightboxIndex=index;
   updateLightbox();
@@ -361,6 +413,7 @@ function updateLightbox() {
   const photo=currentFilteredPhotos[lightboxIndex];
   document.getElementById("lightboxImg").src=safeImageUrl(photo);
   document.getElementById("lightboxCaption").textContent=`${photoTitle(photo)} (${lightboxIndex+1} / ${currentFilteredPhotos.length})`;
+  document.getElementById("lightboxDeleteBtn").disabled = deletingIds.has(photo.id);
 }
 function navigateLightbox(step) {
   if(!currentFilteredPhotos.length) return;
@@ -375,9 +428,8 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape") closeModal("lightboxModal");
 });
 
-// Auto-refresh so photos uploaded by other visitors appear here too.
 startApp();
-setInterval(()=>{if(supabaseClient) loadGallery().catch(err=>console.error("Refresh failed:",err));},30000);
+setInterval(()=>{if(supabaseClient && !deletingIds.size) loadGallery().catch(err=>console.error("Refresh failed:",err));},30000);
 </script>
 </body>
 </html>

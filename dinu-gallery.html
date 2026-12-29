@@ -1,930 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Image Gallery</title>
-  <style>
-    :root {
-      --bg-dark: #0d0611;
-      --bg-card: #180c20;
-      --bg-sidebar: #13081a;
-      --border-color: #361742;
-      --text-main: #f8e8f8;
-      --text-muted: #b088b8;
-      --pink: #ec4899;
-      --purple: #9333ea;
-      --red: #e11d48;
-      --gradient-primary: linear-gradient(135deg, #e11d48, #ec4899, #9333ea);
-      --gradient-hover: linear-gradient(135deg, #be123c, #db2777, #7e22ce);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      display: flex;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 260px;
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border-color);
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      flex-shrink: 0;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.5px;
-      padding-left: 8px;
-    }
-
-    .btn-primary {
-      background: var(--gradient-primary);
-      color: #fff;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
-    }
-
-    .btn-primary:hover {
-      background: var(--gradient-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
-    }
-
-    .btn-secondary {
-      background: rgba(147, 51, 234, 0.15);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--pink);
-      background: rgba(236, 72, 153, 0.2);
-    }
-
-    .section-title {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text-muted);
-      padding-left: 10px;
-      margin-bottom: 6px;
-    }
-
-    .album-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      overflow-y: auto;
-      flex-grow: 1;
-    }
-
-    .album-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      color: var(--text-muted);
-      transition: all 0.2s;
-      font-size: 0.95rem;
-    }
-
-    .album-item:hover {
-      background-color: rgba(236, 72, 153, 0.1);
-      color: var(--text-main);
-    }
-
-    .album-item.active {
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.25), rgba(147, 51, 234, 0.25));
-      color: #fff;
-      border-left: 3px solid var(--pink);
-      font-weight: 600;
-    }
-
-    .album-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-    }
-
-    .album-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .badge {
-      background-color: rgba(255, 255, 255, 0.1);
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      color: var(--text-main);
-    }
-
-    .delete-album-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      display: none;
-    }
-
-    .album-item:hover .delete-album-btn {
-      display: inline-block;
-    }
-
-    .delete-album-btn:hover {
-      color: var(--red);
-      background: rgba(225, 29, 72, 0.15);
-    }
-
-    /* Main Content */
-    .main {
-      flex-grow: 1;
-      padding: 28px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header-title h1 {
-      font-size: 1.8rem;
-      font-weight: 700;
-    }
-
-    .header-title p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 10px;
-      outline: none;
-      width: 220px;
-      font-size: 0.9rem;
-    }
-
-    .search-box:focus {
-      border-color: var(--pink);
-    }
-
-    /* Gallery Grid */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 20px;
-    }
-
-    .photo-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--pink);
-      box-shadow: 0 10px 25px rgba(147, 51, 234, 0.25);
-    }
-
-    .photo-wrapper {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      background-color: #09030c;
-    }
-
-    .photo-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .photo-card:hover .photo-wrapper img {
-      transform: scale(1.06);
-    }
-
-    .photo-details {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .photo-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .photo-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .album-select {
-      background-color: var(--bg-dark);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-size: 0.78rem;
-      outline: none;
-      max-width: 130px;
-      cursor: pointer;
-    }
-
-    .album-select:focus {
-      border-color: var(--purple);
-    }
-
-    .btn-icon-danger {
-      background: rgba(225, 29, 72, 0.15);
-      color: var(--red);
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-icon-danger:hover {
-      background: var(--red);
-      color: #fff;
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 70px 20px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-color);
-      border-radius: 16px;
-      color: var(--text-muted);
-    }
-
-    .empty-state h3 {
-      color: var(--text-main);
-      margin-bottom: 8px;
-      font-size: 1.2rem;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 2, 10, 0.85);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 440px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .modal h2 {
-      font-size: 1.3rem;
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .form-control {
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--pink);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    /* Lightbox */
-    .lightbox-content {
-      max-width: 90vw;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      position: relative;
-    }
-
-    .lightbox-content img {
-      max-width: 100%;
-      max-height: 78vh;
-      border-radius: 12px;
-      border: 2px solid var(--border-color);
-      box-shadow: 0 10px 40px rgba(236, 72, 153, 0.3);
-    }
-
-    .lightbox-bar {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--bg-card);
-      padding: 10px 20px;
-      border-radius: 30px;
-      border: 1px solid var(--border-color);
-    }
-
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-      }
-      .main {
-        padding: 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Gallery</title>
+<style>
+:root{--bg-dark:#0d0611;--bg-card:#180c20;--bg-sidebar:#13081a;--border-color:#361742;--text-main:#f8e8f8;--text-muted:#b088b8;--pink:#ec4899;--purple:#9333ea;--red:#e11d48;--gradient-primary:linear-gradient(135deg,#e11d48,#ec4899,#9333ea);--gradient-hover:linear-gradient(135deg,#be123c,#db2777,#7e22ce)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:100vh;overflow-x:hidden}
+.sidebar{width:260px;background:var(--bg-sidebar);border-right:1px solid var(--border-color);padding:24px 16px;display:flex;flex-direction:column;gap:20px;flex-shrink:0}
+.logo{font-size:1.5rem;font-weight:800;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px;padding-left:8px}
+.btn-primary{background:var(--gradient-primary);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 15px #ec48994d}
+.btn-primary:hover{background:var(--gradient-hover);transform:translateY(-1px)}
+.btn-secondary{background:#9333ea26;color:var(--text-main);border:1px solid var(--border-color);padding:10px 14px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-secondary:hover{border-color:var(--pink);background:#ec489933}
+.section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding-left:10px;margin-bottom:6px}
+.album-list{list-style:none;display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex-grow:1}
+.album-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--text-muted);font-size:.95rem}
+.album-item:hover{background:#ec48991a;color:var(--text-main)}
+.album-item.active{background:linear-gradient(90deg,#e11d4826,#9333ea40);color:#fff;border-left:3px solid var(--pink);font-weight:600}
+.album-info{display:flex;align-items:center;gap:10px;overflow:hidden}.album-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:#ffffff1a;padding:2px 8px;border-radius:12px;font-size:.75rem;color:var(--text-main)}
+.main{flex-grow:1;padding:28px 36px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--border-color)}
+.header-title h1{font-size:1.8rem;font-weight:700}.header-title p{color:var(--text-muted);font-size:.9rem;margin-top:4px}
+.header-actions{display:flex;gap:12px;flex-wrap:wrap}
+.search-box{background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-main);padding:10px 14px;border-radius:10px;outline:none;width:220px;font-size:.9rem}
+.search-box:focus{border-color:var(--pink)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.photo-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;overflow:hidden;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.photo-card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 10px 25px #9333ea40}
+.photo-wrapper{width:100%;height:200px;overflow:hidden;cursor:pointer;background:#09030c}
+.photo-wrapper img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.photo-card:hover .photo-wrapper img{transform:scale(1.06)}
+.photo-details{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.photo-title{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--text-muted);font-size:.78rem}
+.empty-state{text-align:center;padding:70px 20px;background:var(--bg-card);border:1px dashed var(--border-color);border-radius:16px;color:var(--text-muted)}
+.empty-state h3{color:var(--text-main);margin-bottom:8px;font-size:1.2rem}
+.modal-backdrop{position:fixed;inset:0;background:#07020add;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;width:100%;max-width:440px;padding:24px;box-shadow:0 20px 40px #0009;display:flex;flex-direction:column;gap:16px;max-height:90vh;overflow:auto}
+.modal h2{font-size:1.3rem;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.form-group{display:flex;flex-direction:column;gap:6px}.form-group label{font-size:.85rem;color:var(--text-muted)}
+.form-control{background:var(--bg-dark);border:1px solid var(--border-color);color:var(--text-main);padding:10px 12px;border-radius:8px;font-size:.95rem;outline:none;width:100%}
+.form-control:focus{border-color:var(--pink)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
+.lightbox-content{max-width:90vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox-content img{max-width:100%;max-height:78vh;border-radius:12px;border:2px solid var(--border-color);box-shadow:0 10px 40px #ec48994d}
+.lightbox-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:var(--bg-card);padding:10px 16px;border-radius:30px;border:1px solid var(--border-color)}
+.status{font-size:.85rem;color:var(--text-muted);min-height:18px}.small-note{font-size:.78rem;color:var(--text-muted);line-height:1.45}
+@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border-color);padding:18px 14px}.main{padding:20px}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.photo-wrapper{height:155px}.search-box{width:100%}.header-actions{width:100%}}
+</style>
 </head>
 <body>
+<aside class="sidebar">
+  <div class="logo">✦ Our Little Gallery</div>
+  <button class="btn-primary" onclick="openUploadModal()"><span>+</span> Add Photos</button>
+  <button class="btn-secondary" onclick="openAlbumModal()"><span>📁</span> Create New Album</button>
+  <div><div class="section-title">Library & Albums</div><ul class="album-list" id="albumList"></ul></div>
+</aside>
+<main class="main">
+  <header class="header">
+    <div class="header-title"><h1 id="currentViewTitle">All Photos</h1><p id="currentViewSubtitle">Shared gallery powered by Supabase</p></div>
+    <div class="header-actions"><input type="text" id="searchInput" class="search-box" placeholder="Search photos..." oninput="renderGallery()"></div>
+  </header>
+  <section id="galleryContainer" class="gallery-grid"><div class="empty-state">Connecting to gallery...</div></section>
+</main>
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="logo">✦ Our Little Gallery</div>
+<div class="modal-backdrop" id="albumModal">
+ <div class="modal"><h2>Create New Album</h2>
+  <div class="form-group"><label for="albumNameInput">Album Name</label><input type="text" id="albumNameInput" class="form-control" placeholder="e.g. Vacation 2026, Favorites..."></div>
+  <p class="small-note">Without a separate albums table, an album becomes visible to everyone after its first photo is uploaded.</p>
+  <div class="modal-actions"><button class="btn-secondary" onclick="closeModal('albumModal')">Cancel</button><button class="btn-primary" onclick="createAlbum()">Continue</button></div>
+ </div>
+</div>
 
-    <button class="btn-primary" onclick="openUploadModal()">
-      <span>+</span> Add Photos
-    </button>
+<div class="modal-backdrop" id="uploadModal">
+ <div class="modal"><h2>Add Photos to Gallery</h2>
+  <div class="form-group"><label for="targetAlbumSelect">Select Album</label><select id="targetAlbumSelect" class="form-control"></select></div>
+  <div class="form-group"><label for="fileInput">Choose Image Files (Multiple supported)</label><input type="file" id="fileInput" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple></div>
+  <div class="form-group"><label for="urlInput">Or Paste Image URL</label><input type="url" id="urlInput" class="form-control" placeholder="https://example.com/image.jpg"></div>
+  <div class="form-group"><label for="customTitleInput">Custom Title (Optional)</label><input type="text" id="customTitleInput" class="form-control" placeholder="Leave blank to use file name"></div>
+  <p class="small-note">Images are uploaded to the shared Supabase bucket. Maximum 8 MB per file.</p>
+  <div id="uploadStatus" class="status"></div>
+  <div class="modal-actions"><button class="btn-secondary" onclick="closeModal('uploadModal')">Cancel</button><button class="btn-primary" id="savePhotosBtn" onclick="handleSavePhotos()">Save Permanently</button></div>
+ </div>
+</div>
 
-    <button class="btn-secondary" onclick="openAlbumModal()">
-      <span>📁</span> Create New Album
-    </button>
+<div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)closeModal('lightboxModal')">
+ <div class="lightbox-content"><img id="lightboxImg" src="" alt="Preview">
+  <div class="lightbox-bar"><button class="btn-secondary" onclick="navigateLightbox(-1)">❮ Prev</button><span id="lightboxCaption" style="font-weight:600"></span><button class="btn-secondary" onclick="navigateLightbox(1)">Next ❯</button><button class="btn-secondary" onclick="closeModal('lightboxModal')">✕ Close</button></div>
+ </div>
+</div>
 
-    <div>
-      <div class="section-title">Library & Albums</div>
-      <ul class="album-list" id="albumList">
-        <!-- Rendered by JS -->
-      </ul>
-    </div>
-  </aside>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============================================================
+// 1) ADD YOUR SUPABASE PROJECT URL AND PUBLISHABLE KEY BELOW.
+// Use the Project URL and sb_publishable_... key only.
+// NEVER put a service_role / secret key in this public HTML.
+// ============================================================
+const SUPABASE_URL = "https://wizostrzydjcvbbaciev.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_avTEVuD7Vm8YAWOWfOifkA_UGTsy9If";
+const BUCKET_NAME = "gallery-photos";
+const MAX_FILE_SIZE = 8 * 1024 * 1024;
 
-  <!-- Main Workspace -->
-  <main class="main">
-    <header class="header">
-      <div class="header-title">
-        <h1 id="currentViewTitle">All Photos</h1>
-        <p id="currentViewSubtitle">Permanently saved in your browser storage</p>
-      </div>
-      <div class="header-actions">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search photos..." oninput="renderGallery()" />
-      </div>
-    </header>
+let supabaseClient;
+let albums = [];
+let photos = [];
+let currentAlbumName = "all";
+let currentFilteredPhotos = [];
+let lightboxIndex = 0;
+let pendingAlbumName = "";
 
-    <section id="galleryContainer" class="gallery-grid">
-      <!-- Photos rendered here -->
-    </section>
-  </main>
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>'"]/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"
+  }[ch]));
+}
+function safeImageUrl(photo) {
+  const path = String(photo.file_path || "");
+  if (/^https?:\/\//i.test(path)) return path;
+  const { data } = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(path);
+  return data.publicUrl;
+}
+function photoTitle(photo) {
+  return photo.caption || "Untitled";
+}
+function photoAlbum(photo) {
+  return photo.album_name || "";
+}
 
-  <!-- Create Album Modal -->
-  <div class="modal-backdrop" id="albumModal">
-    <div class="modal">
-      <h2>Create New Album</h2>
-      <div class="form-group">
-        <label for="albumNameInput">Album Name</label>
-        <input type="text" id="albumNameInput" class="form-control" placeholder="e.g., Vacation 2026, Favorites..." />
-      </div>
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="closeModal('albumModal')">Cancel</button>
-        <button class="btn-primary" onclick="createAlbum()">Create Album</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Upload Photo Modal -->
-  <div class="modal-backdrop" id="uploadModal">
-    <div class="modal">
-      <h2>Add Photos to Gallery</h2>
-      <div class="form-group">
-        <label for="targetAlbumSelect">Select Album</label>
-        <select id="targetAlbumSelect" class="form-control"></select>
-      </div>
-      <div class="form-group">
-        <label for="fileInput">Choose Image Files (Multiple supported)</label>
-        <input type="file" id="fileInput" class="form-control" accept="image/*" multiple />
-      </div>
-      <div class="form-group">
-        <label for="urlInput">Or Paste Image URL</label>
-        <input type="url" id="urlInput" class="form-control" placeholder="https://example.com/image.jpg" />
-      </div>
-      <div class="form-group">
-        <label for="customTitleInput">Custom Title (Optional)</label>
-        <input type="text" id="customTitleInput" class="form-control" placeholder="Leave blank to use file name" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="closeModal('uploadModal')">Cancel</button>
-        <button class="btn-primary" onclick="handleSavePhotos()">Save Permanently</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target === this) closeModal('lightboxModal')">
-    <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="Preview" />
-      <div class="lightbox-bar">
-        <button class="btn-secondary" onclick="navigateLightbox(-1)">❮ Prev</button>
-        <span id="lightboxCaption" style="font-weight: 600;"></span>
-        <button class="btn-secondary" onclick="navigateLightbox(1)">Next ❯</button>
-        <button class="btn-icon-danger" onclick="closeModal('lightboxModal')">✕ Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // --- IndexedDB Permanent Storage Setup ---
-    const DB_NAME = 'VelvetPermanentGalleryDB';
-    const DB_VERSION = 1;
-    let db;
-
-    let albums = [];
-    let photos = [];
-    let currentAlbumId = 'all';
-    let currentFilteredPhotos = [];
-    let lightboxIndex = 0;
-
-    function initDB() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-        request.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains('albums')) {
-            database.createObjectStore('albums', { keyPath: 'id' });
-          }
-          if (!database.objectStoreNames.contains('photos')) {
-            database.createObjectStore('photos', { keyPath: 'id' });
-          }
-        };
-
-        request.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-
-        request.onerror = (e) => {
-          console.error('IndexedDB error:', e.target.error);
-          reject(e.target.error);
-        };
-      });
+async function startApp() {
+  const container = document.getElementById("galleryContainer");
+  try {
+    if (!window.supabase) throw new Error("Supabase library did not load. Check your internet connection.");
+    if (SUPABASE_URL.includes("PASTE_") || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
+      throw new Error("Add your Supabase Project URL and Publishable Key in the code first.");
     }
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    await loadGallery();
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = `<div class="empty-state"><h3>Gallery connection failed</h3><p>${escapeHTML(error.message)}</p></div>`;
+  }
+}
 
-    function getAllFromStore(storeName) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readonly');
-        const store = tx.objectStore(storeName);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
+async function loadGallery() {
+  const { data, error } = await supabaseClient.from("photos").select("id,created_at,file_path,caption,album_name").order("created_at", {ascending:false});
+  if (error) throw error;
+  photos = data || [];
+  albums = [...new Set(photos.map(photoAlbum).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  if (currentAlbumName !== "all" && !albums.includes(currentAlbumName)) currentAlbumName = "all";
+  renderSidebar();
+  renderGallery();
+}
 
-    function putInStore(storeName, item) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
-        const req = store.put(item);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
+function renderSidebar() {
+  const list = document.getElementById("albumList");
+  list.innerHTML = "";
+  const allItem = document.createElement("li");
+  allItem.className = `album-item ${currentAlbumName==="all"?"active":""}`;
+  allItem.onclick = () => selectAlbum("all");
+  allItem.innerHTML = `<div class="album-info"><span>🖼️</span><span class="album-name">All Photos</span></div><span class="badge">${photos.length}</span>`;
+  list.appendChild(allItem);
 
-    function deleteFromStore(storeName, id) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
+  albums.forEach(name => {
+    const count = photos.filter(p=>photoAlbum(p)===name).length;
+    const li = document.createElement("li");
+    li.className = `album-item ${currentAlbumName===name?"active":""}`;
+    li.onclick = () => selectAlbum(name);
+    li.innerHTML = `<div class="album-info"><span>📁</span><span class="album-name">${escapeHTML(name)}</span></div><span class="badge">${count}</span>`;
+    list.appendChild(li);
+  });
+}
 
-    // --- App Initialization ---
-    async function startApp() {
-      await initDB();
-      albums = await getAllFromStore('albums');
-      photos = await getAllFromStore('photos');
+function selectAlbum(name) {
+  currentAlbumName = name;
+  document.getElementById("currentViewTitle").textContent = name==="all"?"All Photos":name;
+  renderSidebar();
+  renderGallery();
+}
 
-      // Create default album if none exist
-      if (albums.length === 0) {
-        const defaultAlbum = { id: 'album_favorites', name: 'Favorites' };
-        await putInStore('albums', defaultAlbum);
-        albums.push(defaultAlbum);
+function renderGallery() {
+  const container = document.getElementById("galleryContainer");
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  currentFilteredPhotos = photos.filter(photo => {
+    const albumMatch = currentAlbumName==="all" || photoAlbum(photo)===currentAlbumName;
+    const searchMatch = photoTitle(photo).toLowerCase().includes(query) || photoAlbum(photo).toLowerCase().includes(query);
+    return albumMatch && searchMatch;
+  }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+
+  if (!currentFilteredPhotos.length) {
+    container.style.display="block";
+    container.innerHTML=`<div class="empty-state"><h3>No Photos Found</h3><p>Click “+ Add Photos” to upload images. Photos uploaded here are shared with everyone who opens this gallery.</p></div>`;
+    return;
+  }
+  container.style.display="grid";
+  container.innerHTML="";
+  currentFilteredPhotos.forEach((photo,index)=>{
+    const card=document.createElement("article");
+    card.className="photo-card";
+    const img=document.createElement("img");
+    img.src=safeImageUrl(photo);
+    img.alt=photoTitle(photo);
+    img.loading="lazy";
+    img.onerror=()=>{img.alt="Image unavailable";};
+    const wrapper=document.createElement("div");
+    wrapper.className="photo-wrapper";
+    wrapper.onclick=()=>openLightbox(index);
+    wrapper.appendChild(img);
+    const details=document.createElement("div");
+    details.className="photo-details";
+    const title=document.createElement("div");
+    title.className="photo-title";
+    title.textContent=photoTitle(photo);
+    title.title=photoTitle(photo);
+    const meta=document.createElement("div");
+    meta.className="photo-meta";
+    const album=document.createElement("span");
+    album.textContent=photoAlbum(photo) || "No Album";
+    const date=document.createElement("span");
+    date.textContent=new Date(photo.created_at).toLocaleDateString();
+    meta.append(album,date);
+    details.append(title,meta);
+    card.append(wrapper,details);
+    container.appendChild(card);
+  });
+}
+
+function openAlbumModal() {
+  document.getElementById("albumNameInput").value="";
+  document.getElementById("albumModal").classList.add("open");
+  document.getElementById("albumNameInput").focus();
+}
+function createAlbum() {
+  const name=document.getElementById("albumNameInput").value.trim();
+  if(!name) return alert("Please enter an album name.");
+  pendingAlbumName=name;
+  closeModal("albumModal");
+  openUploadModal(name);
+}
+function openUploadModal(preselectedName="") {
+  const select=document.getElementById("targetAlbumSelect");
+  const names=[...new Set([...albums,...(preselectedName?[preselectedName]:[])])].sort((a,b)=>a.localeCompare(b));
+  select.innerHTML='<option value="">No Specific Album (All Photos)</option>'+names.map(name=>`<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join("");
+  select.value=preselectedName || (currentAlbumName==="all"?"":currentAlbumName);
+  document.getElementById("fileInput").value="";
+  document.getElementById("urlInput").value="";
+  document.getElementById("customTitleInput").value="";
+  document.getElementById("uploadStatus").textContent="";
+  document.getElementById("uploadModal").classList.add("open");
+}
+
+function makeSafeFileName(name) {
+  return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").replace(/_+/g,"_").slice(-100) || "image";
+}
+async function handleSavePhotos() {
+  const fileInput=document.getElementById("fileInput");
+  const urlInput=document.getElementById("urlInput").value.trim();
+  const customTitle=document.getElementById("customTitleInput").value.trim();
+  const albumName=document.getElementById("targetAlbumSelect").value;
+  const files=[...fileInput.files];
+  if(!files.length && !urlInput) return alert("Please select at least one image file or enter an image URL.");
+  if(urlInput) {
+    try { const u=new URL(urlInput); if(!["http:","https:"].includes(u.protocol)) throw new Error(); }
+    catch { return alert("Please enter a valid http or https image URL."); }
+  }
+  for(const file of files) {
+    if(!file.type.startsWith("image/")) return alert(`${file.name} is not an image.`);
+    if(file.size>MAX_FILE_SIZE) return alert(`${file.name} is larger than 8 MB.`);
+  }
+
+  const button=document.getElementById("savePhotosBtn");
+  const status=document.getElementById("uploadStatus");
+  button.disabled=true;
+  let completed=0;
+  try {
+    for(let i=0;i<files.length;i++) {
+      const file=files[i];
+      status.textContent=`Uploading ${i+1} of ${files.length}...`;
+      const objectPath=`${Date.now()}_${crypto.randomUUID()}_${makeSafeFileName(file.name)}`;
+      const {error:uploadError}=await supabaseClient.storage.from(BUCKET_NAME).upload(objectPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+      if(uploadError) throw uploadError;
+      const title=customTitle?(files.length>1?`${customTitle} (${i+1})`:customTitle):file.name.replace(/\.[^/.]+$/,"");
+      const {error:insertError}=await supabaseClient.from("photos").insert({file_path:objectPath,caption:title,album_name:albumName||null});
+      if(insertError) {
+        await supabaseClient.storage.from(BUCKET_NAME).remove([objectPath]);
+        throw insertError;
       }
-
-      renderSidebar();
-      renderGallery();
+      completed++;
     }
-
-    // --- Render Sidebar & Albums ---
-    function renderSidebar() {
-      const list = document.getElementById('albumList');
-      list.innerHTML = '';
-
-      // "All Photos" item
-      const allLi = document.createElement('li');
-      allLi.className = `album-item ${currentAlbumId === 'all' ? 'active' : ''}`;
-      allLi.onclick = () => selectAlbum('all');
-      allLi.innerHTML = `
-        <div class="album-info">
-          <span>🖼️</span>
-          <span class="album-name">All Photos</span>
-        </div>
-        <span class="badge">${photos.length}</span>
-      `;
-      list.appendChild(allLi);
-
-      // User Albums
-      albums.forEach(album => {
-        const count = photos.filter(p => p.albumId === album.id).length;
-        const li = document.createElement('li');
-        li.className = `album-item ${currentAlbumId === album.id ? 'active' : ''}`;
-        li.onclick = (e) => {
-          if (!e.target.classList.contains('delete-album-btn')) {
-            selectAlbum(album.id);
-          }
-        };
-
-        li.innerHTML = `
-          <div class="album-info">
-            <span>📁</span>
-            <span class="album-name">${escapeHTML(album.name)}</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span class="badge">${count}</span>
-            <button class="delete-album-btn" title="Delete Album" onclick="deleteAlbum('${album.id}')">✕</button>
-          </div>
-        `;
-        list.appendChild(li);
-      });
+    if(urlInput) {
+      status.textContent="Saving image link...";
+      const {error}=await supabaseClient.from("photos").insert({file_path:urlInput,caption:customTitle||"Web Image",album_name:albumName||null});
+      if(error) throw error;
+      completed++;
     }
+    closeModal("uploadModal");
+    await loadGallery();
+    alert(`${completed} photo(s) added to the shared gallery.`);
+  } catch(error) {
+    console.error(error);
+    status.textContent=`Upload failed: ${error.message || "Unknown error"}`;
+    alert(`Could not save the photo. ${error.message || "Please check Supabase table and Storage policies."}`);
+  } finally {
+    button.disabled=false;
+  }
+}
 
-    function selectAlbum(id) {
-      currentAlbumId = id;
-      const titleEl = document.getElementById('currentViewTitle');
-      if (id === 'all') {
-        titleEl.textContent = 'All Photos';
-      } else {
-        const found = albums.find(a => a.id === id);
-        titleEl.textContent = found ? found.name : 'Album';
-      }
-      renderSidebar();
-      renderGallery();
-    }
+function openLightbox(index) {
+  lightboxIndex=index;
+  updateLightbox();
+  document.getElementById("lightboxModal").classList.add("open");
+}
+function updateLightbox() {
+  if(!currentFilteredPhotos.length) return;
+  const photo=currentFilteredPhotos[lightboxIndex];
+  document.getElementById("lightboxImg").src=safeImageUrl(photo);
+  document.getElementById("lightboxCaption").textContent=`${photoTitle(photo)} (${lightboxIndex+1} / ${currentFilteredPhotos.length})`;
+}
+function navigateLightbox(step) {
+  if(!currentFilteredPhotos.length) return;
+  lightboxIndex=(lightboxIndex+step+currentFilteredPhotos.length)%currentFilteredPhotos.length;
+  updateLightbox();
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("lightboxModal").classList.contains("open")) return;
+  if(e.key==="ArrowRight") navigateLightbox(1);
+  if(e.key==="ArrowLeft") navigateLightbox(-1);
+  if(e.key==="Escape") closeModal("lightboxModal");
+});
 
-    // --- Render Gallery ---
-    function renderGallery() {
-      const container = document.getElementById('galleryContainer');
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-
-      currentFilteredPhotos = photos.filter(photo => {
-        const matchesAlbum = currentAlbumId === 'all' || photo.albumId === currentAlbumId;
-        const matchesSearch = photo.title.toLowerCase().includes(query);
-        return matchesAlbum && matchesSearch;
-      });
-
-      // Sort newest first
-      currentFilteredPhotos.sort((a, b) => b.createdAt - a.createdAt);
-
-      if (currentFilteredPhotos.length === 0) {
-        container.style.display = 'block';
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>No Photos Found</h3>
-            <p>Click "+ Add Photos" to upload images. Everything stays saved permanently.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.style.display = 'grid';
-      container.innerHTML = '';
-
-      currentFilteredPhotos.forEach((photo, index) => {
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-
-        const albumOptions = albums.map(a =>
-          `<option value="${a.id}" ${photo.albumId === a.id ? 'selected' : ''}>${escapeHTML(a.name)}</option>`
-        ).join('');
-
-        card.innerHTML = `
-          <div class="photo-wrapper" onclick="openLightbox(${index})">
-            <img src="${photo.dataUrl}" alt="${escapeHTML(photo.title)}" loading="lazy" />
-          </div>
-          <div class="photo-details">
-            <div class="photo-title" title="${escapeHTML(photo.title)}">${escapeHTML(photo.title)}</div>
-            <div class="photo-meta">
-              <select class="album-select" title="Move to album" onchange="movePhotoToAlbum('${photo.id}', this.value)">
-                <option value="none" ${!photo.albumId || photo.albumId === 'none' ? 'selected' : ''}>No Album</option>
-                ${albumOptions}
-              </select>
-              <button class="btn-icon-danger" title="Delete Photo" onclick="deletePhoto('${photo.id}')">Delete</button>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    // --- Album Operations ---
-    function openAlbumModal() {
-      document.getElementById('albumNameInput').value = '';
-      document.getElementById('albumModal').classList.add('open');
-      document.getElementById('albumNameInput').focus();
-    }
-
-    async function createAlbum() {
-      const nameInput = document.getElementById('albumNameInput');
-      const name = nameInput.value.trim();
-      if (!name) return alert('Please enter an album name.');
-
-      const newAlbum = {
-        id: 'album_' + Date.now(),
-        name: name
-      };
-
-      await putInStore('albums', newAlbum);
-      albums.push(newAlbum);
-      closeModal('albumModal');
-      selectAlbum(newAlbum.id);
-    }
-
-    async function deleteAlbum(albumId) {
-      if (!confirm('Delete this album? Photos inside will remain in "All Photos".')) return;
-
-      await deleteFromStore('albums', albumId);
-      albums = albums.filter(a => a.id !== albumId);
-
-      // Unassign photos from deleted album
-      for (let photo of photos) {
-        if (photo.albumId === albumId) {
-          photo.albumId = 'none';
-          await putInStore('photos', photo);
-        }
-      }
-
-      if (currentAlbumId === albumId) {
-        currentAlbumId = 'all';
-      }
-      renderSidebar();
-      renderGallery();
-    }
-
-    // --- Photo Operations ---
-    function openUploadModal() {
-      const select = document.getElementById('targetAlbumSelect');
-      select.innerHTML = `<option value="none">No Specific Album (All Photos)</option>` +
-        albums.map(a => `<option value="${a.id}" ${currentAlbumId === a.id ? 'selected' : ''}>${escapeHTML(a.name)}</option>`).join('');
-
-      document.getElementById('fileInput').value = '';
-      document.getElementById('urlInput').value = '';
-      document.getElementById('customTitleInput').value = '';
-      document.getElementById('uploadModal').classList.add('open');
-    }
-
-    function readFileAsDataURL(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleSavePhotos() {
-      const fileInput = document.getElementById('fileInput');
-      const urlInput = document.getElementById('urlInput').value.trim();
-      const customTitle = document.getElementById('customTitleInput').value.trim();
-      const albumId = document.getElementById('targetAlbumSelect').value;
-
-      if (fileInput.files.length === 0 && !urlInput) {
-        return alert('Please select at least one image file or enter an image URL.');
-      }
-
-      // Process local files
-      for (let i = 0; i < fileInput.files.length; i++) {
-        const file = fileInput.files[i];
-        const dataUrl = await readFileAsDataURL(file);
-        const title = customTitle
-          ? (fileInput.files.length > 1 ? `${customTitle} (${i + 1})` : customTitle)
-          : file.name.replace(/\.[^/.]+$/, "");
-
-        const newPhoto = {
-          id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-          title: title,
-          dataUrl: dataUrl,
-          albumId: albumId,
-          createdAt: Date.now() + i
-        };
-
-        await putInStore('photos', newPhoto);
-        photos.push(newPhoto);
-      }
-
-      // Process URL if provided
-      if (urlInput) {
-        const newPhoto = {
-          id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-          title: customTitle || 'Web Image',
-          dataUrl: urlInput,
-          albumId: albumId,
-          createdAt: Date.now() + 99
-        };
-        await putInStore('photos', newPhoto);
-        photos.push(newPhoto);
-      }
-
-      closeModal('uploadModal');
-      renderSidebar();
-      renderGallery();
-    }
-
-    async function movePhotoToAlbum(photoId, newAlbumId) {
-      const photo = photos.find(p => p.id === photoId);
-      if (!photo) return;
-      photo.albumId = newAlbumId;
-      await putInStore('photos', photo);
-      renderSidebar();
-      renderGallery();
-    }
-
-    async function deletePhoto(photoId) {
-      if (!confirm('Permanently delete this photo?')) return;
-      await deleteFromStore('photos', photoId);
-      photos = photos.filter(p => p.id !== photoId);
-      renderSidebar();
-      renderGallery();
-    }
-
-    // --- Lightbox ---
-    function openLightbox(index) {
-      lightboxIndex = index;
-      updateLightbox();
-      document.getElementById('lightboxModal').classList.add('open');
-    }
-
-    function updateLightbox() {
-      if (currentFilteredPhotos.length === 0) return;
-      const photo = currentFilteredPhotos[lightboxIndex];
-      document.getElementById('lightboxImg').src = photo.dataUrl;
-      document.getElementById('lightboxCaption').textContent = `${photo.title} (${lightboxIndex + 1} / ${currentFilteredPhotos.length})`;
-    }
-
-    function navigateLightbox(step) {
-      if (currentFilteredPhotos.length === 0) return;
-      lightboxIndex = (lightboxIndex + step + currentFilteredPhotos.length) % currentFilteredPhotos.length;
-      updateLightbox();
-    }
-
-    // --- Utilities ---
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove('open');
-    }
-
-    function escapeHTML(str) {
-      return str.replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;'
-      }[tag]));
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (!document.getElementById('lightboxModal').classList.contains('open')) return;
-      if (e.key === 'ArrowRight') navigateLightbox(1);
-      if (e.key === 'ArrowLeft') navigateLightbox(-1);
-      if (e.key === 'Escape') closeModal('lightboxModal');
-    });
-
-    // Boot application
-    startApp();
-  </script>
+// Auto-refresh so photos uploaded by other visitors appear here too.
+startApp();
+setInterval(()=>{if(supabaseClient) loadGallery().catch(err=>console.error("Refresh failed:",err));},30000);
+</script>
 </body>
 </html>

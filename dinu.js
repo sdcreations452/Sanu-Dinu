@@ -11,7 +11,12 @@ const SPECIAL_DAYS = {
         title: "Happy New Year!",
         subtitle: "A brand new year of love, dreams, and memories for Dinu & Sanu.",
         message: "Happy New Year, Dinu & Sanu!",
-        particles: ["🎆", "✨", "🥂", "✧"]
+        particles: [
+  "✧", "✦", "⋆", "⟡",
+  "✩", "❀", "ꕤ", "♡",
+  "⊹", "˚", "₊", "｡",
+  "❋", "༄", "☾", "❥"
+]
     },
     "02-11": {
         image: "sanu.png",
@@ -19,7 +24,12 @@ const SPECIAL_DAYS = {
         title: "Happy Birthday Sanu!",
         subtitle: "Wishing the sweetest day to our favorite person.",
         message: "Happy Birthday Sanu! ♡",
-        particles: ["🎂", "🎀", "💖", "🌸"]
+        particles: [
+  "✧", "✦", "⋆", "⟡",
+  "✩", "❀", "ꕤ", "♡",
+  "⊹", "˚", "₊", "｡",
+  "❋", "༄", "☾", "❥"
+]
     },
     "02-14": {
         image: "valentine.png",
@@ -27,7 +37,12 @@ const SPECIAL_DAYS = {
         title: "Happy Valentine's Day!",
         subtitle: "Every day feels like Valentine's with you.",
         message: "Happy Valentine's Day!",
-        particles: ["💘", "❤️", "💕", "♡"]
+        particles: [
+  "✧", "✦", "⋆", "⟡",
+  "✩", "❀", "ꕤ", "♡",
+  "⊹", "˚", "₊", "｡",
+  "❋", "༄", "☾", "❥"
+]
     },
     "05-25": {
         image: "dinu.png",
@@ -35,7 +50,12 @@ const SPECIAL_DAYS = {
         title: "Happy Birthday Dinu!",
         subtitle: "May your day shine as bright as your heart.",
         message: "Happy Birthday Dinu! ♡",
-        particles: ["🎉", "🎂", "💜", "✨"]
+        particles: [
+  "✧", "✦", "⋆", "⟡",
+  "✩", "❀", "ꕤ", "♡",
+  "⊹", "˚", "₊", "｡",
+  "❋", "༄", "☾", "❥"
+]
     },
     "08-12": {
         image: "8-12.png",
@@ -43,7 +63,10 @@ const SPECIAL_DAYS = {
         title: "Happy Anniversary!",
         subtitle: "Celebrating our love story, today and always.",
         message: "Happy Anniversary, My Love!",
-        particles: ["💍", "💞", "🌹", "✧"]
+        particles: ["💍", "💞", "🌹", "✧", "✦", "⋆", "⟡",
+  "✩", "❀", "ꕤ", "♡",
+  "⊹", "˚", "₊", "｡",
+  "❋", "༄", "☾", "❥"]
     }
 };
 

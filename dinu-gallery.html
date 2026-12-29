@@ -10,13 +10,17 @@
 body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:100vh;overflow-x:hidden}
 .sidebar{width:260px;background:var(--bg-sidebar);border-right:1px solid var(--border-color);padding:24px 16px;display:flex;flex-direction:column;gap:20px;flex-shrink:0}
 .logo{font-size:1.5rem;font-weight:800;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px;padding-left:8px}
+.icon-svg{width:18px;height:18px;display:block;flex-shrink:0}
+.icon-svg-sm{width:15px;height:15px;display:block;flex-shrink:0}
 .btn-primary{background:var(--gradient-primary);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 15px #ec48994d}
 .btn-primary:hover{background:var(--gradient-hover);transform:translateY(-1px)}
 .btn-secondary{background:#9333ea26;color:var(--text-main);border:1px solid var(--border-color);padding:10px 14px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-secondary:hover{border-color:var(--pink);background:#ec489933}
-.btn-danger{background:#e11d4826;color:#fda4af;border:1px solid #e11d4866;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,border-color .2s,color .2s}
+.btn-danger{background:#e11d4826;color:#fda4af;border:1px solid #e11d4866;width:34px;height:34px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
 .btn-danger:hover:not(:disabled){background:#e11d48;color:#fff;border-color:#fb7185}
-.btn-danger:disabled,.btn-primary:disabled,.btn-secondary:disabled{opacity:.55;cursor:not-allowed}
+.btn-icon{background:#9333ea26;color:var(--text-main);border:1px solid var(--border-color);width:34px;height:34px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
+.btn-icon:hover:not(:disabled){border-color:var(--pink);background:#ec489933}
+.btn-danger:disabled,.btn-primary:disabled,.btn-secondary:disabled,.btn-icon:disabled{opacity:.55;cursor:not-allowed}
 .section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding-left:10px;margin-bottom:6px}
 .album-list{list-style:none;display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex-grow:1}
 .album-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--text-muted);font-size:.95rem}
@@ -24,6 +28,7 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .album-item.active{background:linear-gradient(90deg,#e11d4826,#9333ea40);color:#fff;border-left:3px solid var(--pink);font-weight:600}
 .album-info{display:flex;align-items:center;gap:10px;overflow:hidden}.album-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{background:#ffffff1a;padding:2px 8px;border-radius:12px;font-size:.75rem;color:var(--text-main)}
+.perm-pill{background:#9333ea38;color:#f5d0fe;border:1px solid #c084fc66;width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
 .main{flex-grow:1;padding:28px 36px;display:flex;flex-direction:column;gap:24px;min-width:0}
 .header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--border-color)}
 .header-title h1{font-size:1.8rem;font-weight:700}.header-title p{color:var(--text-muted);font-size:.9rem;margin-top:4px}
@@ -36,14 +41,14 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .photo-wrapper{width:100%;height:200px;overflow:hidden;cursor:pointer;background:#09030c;position:relative}
 .photo-wrapper img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .photo-card:hover .photo-wrapper img{transform:scale(1.06)}
-.card-delete-btn{position:absolute;top:10px;right:10px;z-index:2;background:#120519cc;color:#fda4af;border:1px solid #e11d4880;border-radius:8px;padding:6px 9px;font-size:.78rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);opacity:0;transition:opacity .2s,background .2s,color .2s}
+.card-delete-btn{position:absolute;top:10px;right:10px;z-index:2;background:#120519cc;color:#fda4af;border:1px solid #e11d4880;border-radius:9px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);opacity:0;transition:opacity .2s,background .2s,color .2s}
 .photo-card:hover .card-delete-btn,.photo-card:focus-within .card-delete-btn{opacity:1}
 .card-delete-btn:hover:not(:disabled){background:#e11d48;color:#fff;border-color:#fb7185}
 .card-delete-btn:disabled{opacity:1;cursor:not-allowed}
 .photo-details{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
 .photo-title{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .photo-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--text-muted);font-size:.78rem}
-.photo-actions{display:flex;justify-content:flex-end;margin-top:auto;padding-top:4px}
+.photo-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
 .empty-state{text-align:center;padding:70px 20px;background:var(--bg-card);border:1px dashed var(--border-color);border-radius:16px;color:var(--text-muted)}
 .empty-state h3{color:var(--text-main);margin-bottom:8px;font-size:1.2rem}
 .modal-backdrop{position:fixed;inset:0;background:#07020add;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
@@ -54,56 +59,88 @@ body{background:var(--bg-dark);color:var(--text-main);display:flex;min-height:10
 .form-control{background:var(--bg-dark);border:1px solid var(--border-color);color:var(--text-main);padding:10px 12px;border-radius:8px;font-size:.95rem;outline:none;width:100%}
 .form-control:focus{border-color:var(--pink)}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
-.lightbox-content{max-width:90vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:12px}
-.lightbox-content img{max-width:100%;max-height:78vh;border-radius:12px;border:2px solid var(--border-color);box-shadow:0 10px 40px #ec48994d}
-.lightbox-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:var(--bg-card);padding:10px 16px;border-radius:30px;border:1px solid var(--border-color)}
+.lightbox-content{width:94vw;max-width:1120px;max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox-stage{width:100%;height:76vh;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--border-color);background:#09030c;box-shadow:0 10px 40px #ec48994d;position:relative;user-select:none;touch-action:none}
+.lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;transition:transform .08s ease-out;cursor:zoom-in;will-change:transform}
+.lightbox-stage img.zoomed{cursor:grab}
+.lightbox-stage img.dragging{cursor:grabbing;transition:none}
+.lightbox-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--bg-card);padding:8px 14px;border-radius:999px;border:1px solid var(--border-color)}
 .status{font-size:.85rem;color:var(--text-muted);min-height:18px}.small-note{font-size:.78rem;color:var(--text-muted);line-height:1.45}
-@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border-color);padding:18px 14px}.main{padding:20px}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.photo-wrapper{height:155px}.search-box{width:100%}.header-actions{width:100%}.card-delete-btn{opacity:1}}
+@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border-color);padding:18px 14px}.main{padding:20px}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.photo-wrapper{height:155px}.search-box{width:100%}.header-actions{width:100%}.card-delete-btn{opacity:1}.lightbox-stage{height:66vh}}
 </style>
 </head>
 <body>
 <aside class="sidebar">
-  <div class="logo">✦ Our Little Gallery</div>
-  <button class="btn-primary" onclick="openUploadModal()"><span>+</span> Add Photos</button>
-  <button class="btn-secondary" onclick="openAlbumModal()"><span>📁</span> Create New Album</button>
+  <div class="logo">Our Little Gallery</div>
+  <button class="btn-primary" onclick="openUploadModal()" aria-label="Add Photos">
+    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Add Photos</span>
+  </button>
+  <button class="btn-secondary" onclick="openAlbumModal()" aria-label="Create Album">
+    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span>Create Album</span>
+  </button>
   <div><div class="section-title">Library & Albums</div><ul class="album-list" id="albumList"></ul></div>
 </aside>
 <main class="main">
   <header class="header">
     <div class="header-title"><h1 id="currentViewTitle">All Photos</h1><p id="currentViewSubtitle">Shared gallery powered by Supabase</p></div>
-    <div class="header-actions"><input type="text" id="searchInput" class="search-box" placeholder="Search photos..." oninput="renderGallery()"></div>
+    <div class="header-actions"><input type="text" id="searchInput" class="search-box" placeholder="Search..." oninput="renderGallery()"></div>
   </header>
-  <section id="galleryContainer" class="gallery-grid"><div class="empty-state">Connecting to gallery...</div></section>
+  <section id="galleryContainer" class="gallery-grid"><div class="empty-state">Connecting...</div></section>
 </main>
 
 <div class="modal-backdrop" id="albumModal">
- <div class="modal"><h2>Create New Album</h2>
-  <div class="form-group"><label for="albumNameInput">Album Name</label><input type="text" id="albumNameInput" class="form-control" placeholder="e.g. Vacation 2026, Favorites..."></div>
-  <p class="small-note">Without a separate albums table, an album becomes visible to everyone after its first photo is uploaded.</p>
+ <div class="modal"><h2>Create Album</h2>
+  <div class="form-group"><label for="albumNameInput">Album Name</label><input type="text" id="albumNameInput" class="form-control" placeholder="Vacation 2026"></div>
+  <p class="small-note">Without a separate albums table, an album becomes visible after its first photo is uploaded.</p>
   <div class="modal-actions"><button class="btn-secondary" onclick="closeModal('albumModal')">Cancel</button><button class="btn-primary" onclick="createAlbum()">Continue</button></div>
  </div>
 </div>
 
 <div class="modal-backdrop" id="uploadModal">
- <div class="modal"><h2>Add Photos to Gallery</h2>
-  <div class="form-group"><label for="targetAlbumSelect">Select Album</label><select id="targetAlbumSelect" class="form-control"></select></div>
-  <div class="form-group"><label for="fileInput">Choose Image Files (Multiple supported)</label><input type="file" id="fileInput" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple></div>
-  <div class="form-group"><label for="urlInput">Or Paste Image URL</label><input type="url" id="urlInput" class="form-control" placeholder="https://example.com/image.jpg"></div>
-  <div class="form-group"><label for="customTitleInput">Custom Title (Optional)</label><input type="text" id="customTitleInput" class="form-control" placeholder="Leave blank to use file name"></div>
-  <p class="small-note">Images are uploaded to the shared Supabase bucket. Maximum 8 MB per file.</p>
+ <div class="modal"><h2>Add Photos</h2>
+  <div class="form-group"><label for="targetAlbumSelect">Album</label><select id="targetAlbumSelect" class="form-control"></select></div>
+  <div class="form-group"><label for="fileInput">Files</label><input type="file" id="fileInput" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple></div>
+  <div class="form-group"><label for="urlInput">URL</label><input type="url" id="urlInput" class="form-control" placeholder="https://example.com/image.jpg"></div>
+  <div class="form-group"><label for="customTitleInput">Title</label><input type="text" id="customTitleInput" class="form-control" placeholder="Optional"></div>
+  <p class="small-note">Shared Supabase bucket. Max 8 MB per file.</p>
   <div id="uploadStatus" class="status"></div>
-  <div class="modal-actions"><button class="btn-secondary" onclick="closeModal('uploadModal')">Cancel</button><button class="btn-primary" id="savePhotosBtn" onclick="handleSavePhotos()">Save Permanently</button></div>
+  <div class="modal-actions"><button class="btn-secondary" onclick="closeModal('uploadModal')">Cancel</button><button class="btn-primary" id="savePhotosBtn" onclick="handleSavePhotos()">Save</button></div>
  </div>
 </div>
 
 <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)closeModal('lightboxModal')">
- <div class="lightbox-content"><img id="lightboxImg" src="" alt="Preview">
+ <div class="lightbox-content">
+  <div class="lightbox-stage" id="lightboxStage">
+    <img id="lightboxImg" src="" alt="" draggable="false">
+  </div>
   <div class="lightbox-bar">
-    <button class="btn-secondary" onclick="navigateLightbox(-1)">❮ Prev</button>
-    <span id="lightboxCaption" style="font-weight:600"></span>
-    <button class="btn-secondary" onclick="navigateLightbox(1)">Next ❯</button>
-    <button class="btn-danger" id="lightboxDeleteBtn" onclick="deleteLightboxPhoto()">🗑️ Delete</button>
-    <button class="btn-secondary" onclick="closeModal('lightboxModal')">✕ Close</button>
+    <button class="btn-icon" onclick="navigateLightbox(-1)" aria-label="Previous">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <span id="lightboxCaption" style="font-weight:600;font-size:.88rem;padding:0 4px"></span>
+    <button class="btn-icon" onclick="navigateLightbox(1)" aria-label="Next">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button class="btn-icon" onclick="adjustZoom(-0.35)" aria-label="Zoom Out">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M8 11h6"/></svg>
+    </button>
+    <button class="btn-icon" onclick="resetZoom()" aria-label="Reset Zoom">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button class="btn-icon" onclick="adjustZoom(0.35)" aria-label="Zoom In">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+    </button>
+    <button class="btn-icon" id="lightboxDownloadBtn" onclick="downloadLightboxPhoto()" aria-label="Save">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    </button>
+    <button class="btn-danger" id="lightboxDeleteBtn" onclick="deleteLightboxPhoto()" aria-label="Remove">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    </button>
+    <button class="btn-icon" onclick="closeModal('lightboxModal')" aria-label="Close">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
   </div>
  </div>
 </div>
@@ -114,6 +151,28 @@ const SUPABASE_URL = "https://wizostrzydjcvbbaciev.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_avTEVuD7Vm8YAWOWfOifkA_UGTsy9If";
 const BUCKET_NAME = "gallery-photos";
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
+const PERMANENT_ALBUM_NAME = "permanent images";
+
+const PERMANENT_IMAGES = [
+  {
+    id: "perm-1",
+    created_at: "2026-12-29T16:33:50.359+05:30",
+    file_path: "https://i.ibb.co/Mk0ZGqv7/Picsart-26-12-29-16-33-50-359.jpg",
+    caption: "Permanent Memory",
+    album_name: PERMANENT_ALBUM_NAME,
+    isPermanent: true
+  }
+];
+
+const SVG_ICONS = {
+  gallery: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+  folder: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
+  pin: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
+  download: `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+  trash: `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>`,
+  lock: `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  loader: `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>`
+};
 
 let supabaseClient;
 let albums = [];
@@ -123,6 +182,20 @@ let currentFilteredPhotos = [];
 let lightboxIndex = 0;
 let pendingAlbumName = "";
 const deletingIds = new Set();
+
+// Pinch-to-zoom, wheel zoom & pan state
+let zoomScale = 1;
+let panX = 0;
+let panY = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let movedWhileDragging = false;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+let pinchCenterX = 0;
+let pinchCenterY = 0;
+let lastTapTime = 0;
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>'"]/g, ch => ({
@@ -135,6 +208,7 @@ function isExternalUrl(path) {
 function safeImageUrl(photo) {
   const path = String(photo.file_path || "");
   if (isExternalUrl(path)) return path;
+  if (!supabaseClient) return "";
   const { data } = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(path);
   return data.publicUrl;
 }
@@ -144,27 +218,107 @@ function photoTitle(photo) {
 function photoAlbum(photo) {
   return photo.album_name || "";
 }
+function isPermanentPhoto(photo) {
+  return Boolean(photo && photo.isPermanent);
+}
+
+function makeSafeDownloadName(title, url) {
+  const clean = String(title || "photo").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/_+/g, "_") || "photo";
+  const extMatch = String(url || "").split("?")[0].match(/\.(jpe?g|png|webp|gif)$/i);
+  const ext = extMatch ? extMatch[0].toLowerCase() : ".jpg";
+  return clean.toLowerCase().endsWith(ext) ? clean : `${clean}${ext}`;
+}
+
+async function downloadPhoto(photo, buttonEl) {
+  if (!photo) return;
+  const url = safeImageUrl(photo);
+  if (!url) return;
+  const filename = makeSafeDownloadName(photoTitle(photo), url);
+  const prevHtml = buttonEl ? buttonEl.innerHTML : "";
+  if (buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.innerHTML = SVG_ICONS.loader;
+  }
+  try {
+    const response = await fetch(url, { mode: "cors" });
+    if (!response.ok) throw new Error("Network response not ok");
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = objectUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  } catch (err) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } finally {
+    if (buttonEl) {
+      buttonEl.disabled = false;
+      buttonEl.innerHTML = prevHtml;
+    }
+  }
+}
+
+function downloadLightboxPhoto() {
+  const photo = currentFilteredPhotos[lightboxIndex];
+  if (photo) downloadPhoto(photo, document.getElementById("lightboxDownloadBtn"));
+}
 
 async function startApp() {
   const container = document.getElementById("galleryContainer");
   try {
-    if (!window.supabase) throw new Error("Supabase library did not load. Check your internet connection.");
+    if (!window.supabase) throw new Error("Supabase library did not load.");
     if (SUPABASE_URL.includes("PASTE_") || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
-      throw new Error("Add your Supabase Project URL and Publishable Key in the code first.");
+      throw new Error("Add your Supabase Project URL and Publishable Key.");
     }
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     await loadGallery();
   } catch (error) {
     console.error(error);
-    container.innerHTML = `<div class="empty-state"><h3>Gallery connection failed</h3><p>${escapeHTML(error.message)}</p></div>`;
+    photos = [...PERMANENT_IMAGES];
+    albums = [PERMANENT_ALBUM_NAME];
+    renderSidebar();
+    renderGallery();
+    const note = document.createElement("div");
+    note.className = "small-note";
+    note.style.marginTop = "12px";
+    note.textContent = error.message;
+    container.appendChild(note);
   }
 }
 
 async function loadGallery() {
-  const { data, error } = await supabaseClient.from("photos").select("id,created_at,file_path,caption,album_name").order("created_at", {ascending:false});
+  const { data, error } = await supabaseClient
+    .from("photos")
+    .select("id,created_at,file_path,caption,album_name")
+    .order("created_at", {ascending:false});
   if (error) throw error;
-  photos = data || [];
-  albums = [...new Set(photos.map(photoAlbum).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+
+  const dbPhotos = (data || []).map(p => ({ ...p, isPermanent: false }));
+  const permanentPaths = new Set(PERMANENT_IMAGES.map(p => p.file_path));
+  const filteredDbPhotos = dbPhotos.filter(p => !permanentPaths.has(p.file_path));
+
+  photos = [...PERMANENT_IMAGES, ...filteredDbPhotos];
+
+  const albumSet = new Set([
+    PERMANENT_ALBUM_NAME,
+    ...photos.map(photoAlbum).filter(Boolean)
+  ]);
+  albums = [...albumSet].sort((a,b) => {
+    if (a === PERMANENT_ALBUM_NAME) return -1;
+    if (b === PERMANENT_ALBUM_NAME) return 1;
+    return a.localeCompare(b);
+  });
+
   if (currentAlbumName !== "all" && !albums.includes(currentAlbumName)) currentAlbumName = "all";
   renderSidebar();
   renderGallery();
@@ -176,15 +330,16 @@ function renderSidebar() {
   const allItem = document.createElement("li");
   allItem.className = `album-item ${currentAlbumName==="all"?"active":""}`;
   allItem.onclick = () => selectAlbum("all");
-  allItem.innerHTML = `<div class="album-info"><span>🖼️</span><span class="album-name">All Photos</span></div><span class="badge">${photos.length}</span>`;
+  allItem.innerHTML = `<div class="album-info">${SVG_ICONS.gallery}<span class="album-name">All Photos</span></div><span class="badge">${photos.length}</span>`;
   list.appendChild(allItem);
 
   albums.forEach(name => {
     const count = photos.filter(p=>photoAlbum(p)===name).length;
+    const isPermFolder = name === PERMANENT_ALBUM_NAME;
     const li = document.createElement("li");
     li.className = `album-item ${currentAlbumName===name?"active":""}`;
     li.onclick = () => selectAlbum(name);
-    li.innerHTML = `<div class="album-info"><span>📁</span><span class="album-name">${escapeHTML(name)}</span></div><span class="badge">${count}</span>`;
+    li.innerHTML = `<div class="album-info">${isPermFolder ? SVG_ICONS.pin : SVG_ICONS.folder}<span class="album-name">${escapeHTML(name)}</span></div><span class="badge">${count}</span>`;
     list.appendChild(li);
   });
 }
@@ -207,13 +362,14 @@ function renderGallery() {
 
   if (!currentFilteredPhotos.length) {
     container.style.display="block";
-    container.innerHTML=`<div class="empty-state"><h3>No Photos Found</h3><p>Click “+ Add Photos” to upload images. Photos uploaded here are shared with everyone who opens this gallery.</p></div>`;
+    container.innerHTML=`<div class="empty-state"><h3>No Photos</h3></div>`;
     return;
   }
   container.style.display="grid";
   container.innerHTML="";
   currentFilteredPhotos.forEach((photo,index)=>{
     const isDeleting = deletingIds.has(photo.id);
+    const isPerm = isPermanentPhoto(photo);
     const card=document.createElement("article");
     card.className="photo-card";
 
@@ -225,20 +381,23 @@ function renderGallery() {
     img.src=safeImageUrl(photo);
     img.alt=photoTitle(photo);
     img.loading="lazy";
-    img.onerror=()=>{img.alt="Image unavailable";};
+    img.onerror=()=>{img.alt="";};
 
-    const overlayDelBtn=document.createElement("button");
-    overlayDelBtn.type="button";
-    overlayDelBtn.className="card-delete-btn";
-    overlayDelBtn.disabled=isDeleting;
-    overlayDelBtn.title="Delete photo";
-    overlayDelBtn.textContent=isDeleting?"Deleting...":"🗑️ Delete";
-    overlayDelBtn.onclick=(e)=>{
-      e.stopPropagation();
-      deletePhoto(photo);
-    };
+    wrapper.appendChild(img);
 
-    wrapper.append(img, overlayDelBtn);
+    if (!isPerm) {
+      const overlayDelBtn=document.createElement("button");
+      overlayDelBtn.type="button";
+      overlayDelBtn.className="card-delete-btn";
+      overlayDelBtn.disabled=isDeleting;
+      overlayDelBtn.setAttribute("aria-label","Remove");
+      overlayDelBtn.innerHTML=isDeleting ? SVG_ICONS.loader : SVG_ICONS.trash;
+      overlayDelBtn.onclick=(e)=>{
+        e.stopPropagation();
+        deletePhoto(photo);
+      };
+      wrapper.appendChild(overlayDelBtn);
+    }
 
     const details=document.createElement("div");
     details.className="photo-details";
@@ -251,20 +410,37 @@ function renderGallery() {
     const meta=document.createElement("div");
     meta.className="photo-meta";
     const album=document.createElement("span");
-    album.textContent=photoAlbum(photo) || "No Album";
+    album.textContent=photoAlbum(photo) || "—";
     const date=document.createElement("span");
     date.textContent=new Date(photo.created_at).toLocaleDateString();
     meta.append(album,date);
 
     const actions=document.createElement("div");
     actions.className="photo-actions";
-    const delBtn=document.createElement("button");
-    delBtn.type="button";
-    delBtn.className="btn-danger";
-    delBtn.disabled=isDeleting;
-    delBtn.textContent=isDeleting?"Deleting...":"🗑️ Delete";
-    delBtn.onclick=()=>deletePhoto(photo);
-    actions.appendChild(delBtn);
+
+    const dlBtn=document.createElement("button");
+    dlBtn.type="button";
+    dlBtn.className="btn-icon";
+    dlBtn.setAttribute("aria-label","Save");
+    dlBtn.innerHTML=SVG_ICONS.download;
+    dlBtn.onclick=()=>downloadPhoto(photo, dlBtn);
+    actions.appendChild(dlBtn);
+
+    if (isPerm) {
+      const pill=document.createElement("span");
+      pill.className="perm-pill";
+      pill.innerHTML=SVG_ICONS.lock;
+      actions.appendChild(pill);
+    } else {
+      const delBtn=document.createElement("button");
+      delBtn.type="button";
+      delBtn.className="btn-danger";
+      delBtn.disabled=isDeleting;
+      delBtn.setAttribute("aria-label","Remove");
+      delBtn.innerHTML=isDeleting ? SVG_ICONS.loader : SVG_ICONS.trash;
+      delBtn.onclick=()=>deletePhoto(photo);
+      actions.appendChild(delBtn);
+    }
 
     details.append(title,meta,actions);
     card.append(wrapper,details);
@@ -273,8 +449,8 @@ function renderGallery() {
 }
 
 async function deletePhoto(photo) {
-  if (!photo || deletingIds.has(photo.id)) return;
-  const confirmed = confirm(`"${photoTitle(photo)}" photo එක ස්ථිරවම delete කරන්නද?`);
+  if (!photo || isPermanentPhoto(photo) || deletingIds.has(photo.id)) return;
+  const confirmed = confirm(`"${photoTitle(photo)}" delete කරන්නද?`);
   if (!confirmed) return;
 
   deletingIds.add(photo.id);
@@ -310,7 +486,7 @@ async function deletePhoto(photo) {
     }
   } catch (error) {
     console.error("Delete failed:", error);
-    alert(`Delete කරන්න බැරි වුණා: ${error.message || "Supabase DELETE policy එක පරීක්ෂා කරන්න."}`);
+    alert(error.message || "Delete failed.");
   } finally {
     deletingIds.delete(photo.id);
     renderGallery();
@@ -320,7 +496,7 @@ async function deletePhoto(photo) {
 
 function deleteLightboxPhoto() {
   const photo = currentFilteredPhotos[lightboxIndex];
-  if (photo) deletePhoto(photo);
+  if (photo && !isPermanentPhoto(photo)) deletePhoto(photo);
 }
 
 function openAlbumModal() {
@@ -330,16 +506,17 @@ function openAlbumModal() {
 }
 function createAlbum() {
   const name=document.getElementById("albumNameInput").value.trim();
-  if(!name) return alert("Please enter an album name.");
+  if(!name) return alert("Enter an album name.");
   pendingAlbumName=name;
   closeModal("albumModal");
   openUploadModal(name);
 }
 function openUploadModal(preselectedName="") {
   const select=document.getElementById("targetAlbumSelect");
-  const names=[...new Set([...albums,...(preselectedName?[preselectedName]:[])])].sort((a,b)=>a.localeCompare(b));
-  select.innerHTML='<option value="">No Specific Album (All Photos)</option>'+names.map(name=>`<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join("");
-  select.value=preselectedName || (currentAlbumName==="all"?"":currentAlbumName);
+  const uploadableAlbums = albums.filter(a => a !== PERMANENT_ALBUM_NAME);
+  const names=[...new Set([...uploadableAlbums,...(preselectedName && preselectedName !== PERMANENT_ALBUM_NAME ? [preselectedName] : [])])].sort((a,b)=>a.localeCompare(b));
+  select.innerHTML='<option value="">All Photos</option>'+names.map(name=>`<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join("");
+  select.value=preselectedName || (currentAlbumName==="all" || currentAlbumName===PERMANENT_ALBUM_NAME ? "" : currentAlbumName);
   document.getElementById("fileInput").value="";
   document.getElementById("urlInput").value="";
   document.getElementById("customTitleInput").value="";
@@ -356,14 +533,14 @@ async function handleSavePhotos() {
   const customTitle=document.getElementById("customTitleInput").value.trim();
   const albumName=document.getElementById("targetAlbumSelect").value;
   const files=[...fileInput.files];
-  if(!files.length && !urlInput) return alert("Please select at least one image file or enter an image URL.");
+  if(!files.length && !urlInput) return alert("Select a file or URL.");
   if(urlInput) {
     try { const u=new URL(urlInput); if(!["http:","https:"].includes(u.protocol)) throw new Error(); }
-    catch { return alert("Please enter a valid http or https image URL."); }
+    catch { return alert("Invalid URL."); }
   }
   for(const file of files) {
     if(!file.type.startsWith("image/")) return alert(`${file.name} is not an image.`);
-    if(file.size>MAX_FILE_SIZE) return alert(`${file.name} is larger than 8 MB.`);
+    if(file.size>MAX_FILE_SIZE) return alert(`${file.name} > 8 MB.`);
   }
 
   const button=document.getElementById("savePhotosBtn");
@@ -373,7 +550,7 @@ async function handleSavePhotos() {
   try {
     for(let i=0;i<files.length;i++) {
       const file=files[i];
-      status.textContent=`Uploading ${i+1} of ${files.length}...`;
+      status.textContent=`${i+1} / ${files.length}`;
       const objectPath=`${Date.now()}_${crypto.randomUUID()}_${makeSafeFileName(file.name)}`;
       const {error:uploadError}=await supabaseClient.storage.from(BUCKET_NAME).upload(objectPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
       if(uploadError) throw uploadError;
@@ -386,45 +563,190 @@ async function handleSavePhotos() {
       completed++;
     }
     if(urlInput) {
-      status.textContent="Saving image link...";
-      const {error}=await supabaseClient.from("photos").insert({file_path:urlInput,caption:customTitle||"Web Image",album_name:albumName||null});
+      status.textContent="Saving...";
+      const {error}=await supabaseClient.from("photos").insert({file_path:urlInput,caption:customTitle||"Image",album_name:albumName||null});
       if(error) throw error;
       completed++;
     }
     closeModal("uploadModal");
     await loadGallery();
-    alert(`${completed} photo(s) added to the shared gallery.`);
   } catch(error) {
     console.error(error);
-    status.textContent=`Upload failed: ${error.message || "Unknown error"}`;
-    alert(`Could not save the photo. ${error.message || "Please check Supabase table and Storage policies."}`);
+    status.textContent=error.message || "Error";
   } finally {
     button.disabled=false;
   }
 }
 
+// Zoom helpers
+function applyZoomTransform() {
+  const img = document.getElementById("lightboxImg");
+  if (zoomScale <= 1) {
+    zoomScale = 1;
+    panX = 0;
+    panY = 0;
+    img.classList.remove("zoomed");
+  } else {
+    img.classList.add("zoomed");
+  }
+  img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+}
+function adjustZoom(delta) {
+  zoomScale = Math.min(4, Math.max(1, Number((zoomScale + delta).toFixed(2))));
+  applyZoomTransform();
+}
+function resetZoom() {
+  zoomScale = 1;
+  panX = 0;
+  panY = 0;
+  applyZoomTransform();
+}
+
 function openLightbox(index) {
   lightboxIndex=index;
+  resetZoom();
   updateLightbox();
   document.getElementById("lightboxModal").classList.add("open");
 }
 function updateLightbox() {
   if(!currentFilteredPhotos.length) return;
   const photo=currentFilteredPhotos[lightboxIndex];
+  const isPerm = isPermanentPhoto(photo);
+  resetZoom();
   document.getElementById("lightboxImg").src=safeImageUrl(photo);
-  document.getElementById("lightboxCaption").textContent=`${photoTitle(photo)} (${lightboxIndex+1} / ${currentFilteredPhotos.length})`;
-  document.getElementById("lightboxDeleteBtn").disabled = deletingIds.has(photo.id);
+  document.getElementById("lightboxCaption").textContent=`${lightboxIndex+1} / ${currentFilteredPhotos.length}`;
+  const delBtn = document.getElementById("lightboxDeleteBtn");
+  delBtn.style.display = isPerm ? "none" : "inline-flex";
+  delBtn.disabled = isPerm || deletingIds.has(photo.id);
 }
 function navigateLightbox(step) {
   if(!currentFilteredPhotos.length) return;
   lightboxIndex=(lightboxIndex+step+currentFilteredPhotos.length)%currentFilteredPhotos.length;
   updateLightbox();
 }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function closeModal(id) {
+  if (id === "lightboxModal") resetZoom();
+  document.getElementById(id).classList.remove("open");
+}
+
+// Pinch-to-zoom, touch pan, double-tap & mouse gestures
+const lightboxStage = document.getElementById("lightboxStage");
+const lightboxImg = document.getElementById("lightboxImg");
+
+function getTouchDistance(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+
+lightboxStage.addEventListener("touchstart", (e) => {
+  if (e.touches.length === 2) {
+    isDragging = false;
+    pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+    pinchStartScale = zoomScale;
+    pinchCenterX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+    pinchCenterY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+    lightboxImg.classList.add("dragging");
+  } else if (e.touches.length === 1) {
+    const now = Date.now();
+    if (now - lastTapTime < 280) {
+      zoomScale = zoomScale > 1 ? 1 : 2.2;
+      applyZoomTransform();
+      lastTapTime = 0;
+      return;
+    }
+    lastTapTime = now;
+
+    if (zoomScale > 1) {
+      isDragging = true;
+      dragStartX = e.touches[0].clientX - panX;
+      dragStartY = e.touches[0].clientY - panY;
+      lightboxImg.classList.add("dragging");
+    }
+  }
+}, { passive: false });
+
+lightboxStage.addEventListener("touchmove", (e) => {
+  if (e.touches.length === 2) {
+    e.preventDefault();
+    const dist = getTouchDistance(e.touches[0], e.touches[1]);
+    if (!pinchStartDist) return;
+    const nextScale = Math.min(4, Math.max(1, pinchStartScale * (dist / pinchStartDist)));
+    const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+    const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+    panX += midX - pinchCenterX;
+    panY += midY - pinchCenterY;
+    pinchCenterX = midX;
+    pinchCenterY = midY;
+    zoomScale = nextScale;
+    applyZoomTransform();
+  } else if (e.touches.length === 1 && isDragging && zoomScale > 1) {
+    e.preventDefault();
+    panX = e.touches[0].clientX - dragStartX;
+    panY = e.touches[0].clientY - dragStartY;
+    applyZoomTransform();
+  }
+}, { passive: false });
+
+lightboxStage.addEventListener("touchend", (e) => {
+  if (e.touches.length < 2) {
+    pinchStartDist = 0;
+  }
+  if (e.touches.length === 0) {
+    isDragging = false;
+    lightboxImg.classList.remove("dragging");
+  }
+});
+
+lightboxStage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  adjustZoom(e.deltaY < 0 ? 0.35 : -0.35);
+}, { passive: false });
+
+lightboxImg.addEventListener("mousedown", (e) => {
+  if (zoomScale <= 1) return;
+  e.preventDefault();
+  isDragging = true;
+  movedWhileDragging = false;
+  dragStartX = e.clientX - panX;
+  dragStartY = e.clientY - panY;
+  lightboxImg.classList.add("dragging");
+});
+
+window.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+  const nextX = e.clientX - dragStartX;
+  const nextY = e.clientY - dragStartY;
+  if (Math.abs(nextX - panX) > 2 || Math.abs(nextY - panY) > 2) movedWhileDragging = true;
+  panX = nextX;
+  panY = nextY;
+  applyZoomTransform();
+});
+
+window.addEventListener("mouseup", () => {
+  if (!isDragging) return;
+  isDragging = false;
+  lightboxImg.classList.remove("dragging");
+});
+
+lightboxImg.addEventListener("click", () => {
+  if (movedWhileDragging) {
+    movedWhileDragging = false;
+    return;
+  }
+  if (zoomScale === 1) {
+    zoomScale = 2;
+    applyZoomTransform();
+  } else {
+    resetZoom();
+  }
+});
+
 document.addEventListener("keydown",e=>{
   if(!document.getElementById("lightboxModal").classList.contains("open")) return;
   if(e.key==="ArrowRight") navigateLightbox(1);
   if(e.key==="ArrowLeft") navigateLightbox(-1);
+  if(e.key==="+" || e.key==="=") adjustZoom(0.35);
+  if(e.key==="-") adjustZoom(-0.35);
+  if(e.key==="0") resetZoom();
   if(e.key==="Escape") closeModal("lightboxModal");
 });
 

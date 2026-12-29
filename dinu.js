@@ -38,7 +38,7 @@ const SPECIAL_DAYS = {
         particles: ["🎉", "🎂", "💜", "✨"]
     },
     "08-12": {
-        image: "image.png",
+        image: "8-12.png",
         icon: "💍",
         title: "Happy Anniversary!",
         subtitle: "Celebrating our love story, today and always.",
@@ -127,9 +127,15 @@ function openSpecialAd(cfg) {
     if (!cfg) return;
     const modal = document.getElementById("specialAdModal");
     if (!modal) return;
-    document.getElementById("specialAdImage").src = cfg.image;
-    document.getElementById("specialAdTitle").textContent = cfg.title;
-    document.getElementById("specialAdSubtitle").textContent = cfg.subtitle;
+    const img = document.getElementById("specialAdImage");
+    const title = document.getElementById("specialAdTitle");
+    const subtitle = document.getElementById("specialAdSubtitle");
+    if (img) {
+        img.src = cfg.image;
+        img.alt = cfg.title || "Special Day Card";
+    }
+    if (title) title.textContent = cfg.title;
+    if (subtitle) subtitle.textContent = cfg.subtitle;
     modal.hidden = false;
 }
 
@@ -154,12 +160,14 @@ function applySpecialDay() {
     }
 
     if (banner) {
-        document.getElementById("specialIcon").textContent = cfg.icon;
-        document.getElementById("specialText").textContent = cfg.message;
+        const iconEl = document.getElementById("specialIcon");
+        const textEl = document.getElementById("specialText");
+        if (iconEl) iconEl.textContent = cfg.icon;
+        if (textEl) textEl.textContent = cfg.message;
         banner.hidden = false;
     }
 
-    if (layer) {
+    if (layer && Array.isArray(cfg.particles) && cfg.particles.length) {
         const frag = document.createDocumentFragment();
         for (let i = 0; i < 12; i++) {
             const el = document.createElement("span");
@@ -186,6 +194,9 @@ applySpecialDay();
 document.getElementById("closeSpecialAd")?.addEventListener("click", closeSpecialAd);
 document.getElementById("specialAdAction")?.addEventListener("click", closeSpecialAd);
 document.getElementById("openSpecialAdBtn")?.addEventListener("click", () => openSpecialAd(activeSpecialConfig));
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSpecialAd();
+});
 
 // 4. PHOTOS (IndexedDB - runs only when gallery elements exist)
 const photoInput = document.getElementById("photoInput");
@@ -195,13 +206,21 @@ let db, photoURLs = [];
 if (photoInput && gallery) {
     function openPhotoDB() {
         return new Promise((resolve, reject) => {
+            if (!("indexedDB" in window)) {
+                reject(new Error("IndexedDB not supported"));
+                return;
+            }
             const req = indexedDB.open("DinuLoveGallery", 1);
             req.onupgradeneeded = (e) => {
-                if (!e.target.result.objectStoreNames.contains("photos")) {
-                    e.target.result.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
+                const database = e.target.result;
+                if (!database.objectStoreNames.contains("photos")) {
+                    database.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
                 }
             };
-            req.onsuccess = () => { db = req.result; resolve(db); };
+            req.onsuccess = () => {
+                db = req.result;
+                resolve(db);
+            };
             req.onerror = () => reject(req.error);
         });
     }
@@ -228,10 +247,11 @@ if (photoInput && gallery) {
             img.loading = "lazy";
 
             const btn = document.createElement("button");
+            btn.type = "button";
             btn.className = "delete-photo";
             btn.textContent = "×";
-            btn.onclick = async () => {
-                if (!confirm("Delete this memory?")) return;
+            btn.onclick = () => {
+                if (!db || !confirm("Delete this memory?")) return;
                 const tx = db.transaction("photos", "readwrite");
                 tx.objectStore("photos").delete(p.id);
                 tx.oncomplete = loadGallery;
@@ -244,18 +264,22 @@ if (photoInput && gallery) {
     }
 
     function loadGallery() {
+        if (!db) return;
         const tx = db.transaction("photos", "readonly");
         const req = tx.objectStore("photos").getAll();
-        req.onsuccess = () => renderGallery(req.result);
+        req.onsuccess = () => renderGallery(req.result || []);
     }
 
     photoInput.addEventListener("change", (e) => {
-        const files = Array.from(e.target.files).filter((f) => f.type.startsWith("image/"));
-        if (!files.length) return;
+        const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
+        if (!files.length || !db) return;
         const tx = db.transaction("photos", "readwrite");
         const store = tx.objectStore("photos");
         files.forEach((file) => store.add({ image: file, date: new Date().toISOString() }));
-        tx.oncomplete = () => { loadGallery(); photoInput.value = ""; };
+        tx.oncomplete = () => {
+            loadGallery();
+            photoInput.value = "";
+        };
     });
 
     openPhotoDB().then(loadGallery).catch(() => {
@@ -267,7 +291,18 @@ if (photoInput && gallery) {
 const messageInput = document.getElementById("messageInput");
 const saveMessage = document.getElementById("saveMessage");
 const messagesContainer = document.getElementById("messages");
-let messages = JSON.parse(localStorage.getItem("dinuLoveMessages") || "[]");
+
+function loadMessages() {
+    try {
+        const raw = localStorage.getItem("dinuLoveMessages") || "[]";
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+let messages = loadMessages();
 
 function displayMessages() {
     if (!messagesContainer) return;
@@ -280,6 +315,7 @@ function displayMessages() {
         const small = document.createElement("small");
         small.textContent = m.date;
         const del = document.createElement("button");
+        del.type = "button";
         del.className = "delete-message";
         del.textContent = "Delete note";
         del.onclick = () => {

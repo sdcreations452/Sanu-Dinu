@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Special Notes ♡ | Dinu &amp; Sanu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <script>
+    if (sessionStorage.getItem("dinuSanuUnlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-panel: rgba(24, 19, 31, 0.56);
+      --bg-card: rgba(28, 22, 36, 0.62);
+      --border: rgba(255, 255, 255, 0.2);
+      --text: #fbf8ff;
+      --muted: #e6dcef;
+      --accent: #ff8ec7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+      background: #1a1522;
+    }
+
+    /* Softer, less-dark background wallpaper */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(16, 13, 24, 0.34) 0%, rgba(16, 13, 24, 0.52) 100%),
+        url("https://i.ibb.co/pjyTG8F7/1798533901556.jpg") center / cover no-repeat fixed;
+      filter: brightness(0.9) saturate(0.96);
+      z-index: -1;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 12px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .title-wrap {
+      text-align: center;
+      flex: 1;
+    }
+
+    .title-wrap h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .title-wrap p {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .badge-count {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 142, 199, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+    }
+
+    /* Search bar */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 12, 24, 0.42);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .search-box input::placeholder,
+    .notice-title-input::placeholder,
+    .composer-main textarea::placeholder {
+      color: rgba(251, 248, 255, 0.72);
+    }
+
+    .search-clear {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      display: none;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    /* Notice stream */
+    .notice-stream {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 0 14px;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      padding: 34px 22px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 390px;
+    }
+
+    .empty-state h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .notice-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notice-card.pinned {
+      border-left-color: #ffd166;
+      background: rgba(46, 34, 28, 0.68);
+    }
+
+    .notice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notice-tags {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .notice-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 142, 199, 0.25);
+      color: #ffe8f4;
+    }
+
+    .notice-card.pinned .notice-tag.pin-badge {
+      background: rgba(255, 209, 102, 0.28);
+      color: #fff3c4;
+    }
+
+    .notice-heading {
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .notice-image {
+      width: 100%;
+      max-height: 330px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .notice-text {
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .notice-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .notice-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .notice-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: underline;
+      opacity: 0.9;
+    }
+
+    .notice-btn:hover {
+      opacity: 1;
+    }
+
+    /* Attachment preview */
+    .preview-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .preview-bar.show {
+      display: flex;
+    }
+
+    .preview-bar img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .preview-info {
+      flex: 1;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Notice composer */
+    .composer-box {
+      position: sticky;
+      bottom: 10px;
+      z-index: 20;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .composer-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice-title-input {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(16, 12, 24, 0.36);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 11px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .pin-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .composer-main {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .icon-btn.recording {
+      background: rgba(255, 142, 199, 0.35);
+      border-color: var(--accent);
+      animation: pulse 1.1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .composer-main textarea {
+      flex: 1;
+      min-height: 40px;
+      max-height: 130px;
+      resize: none;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 4px;
+      line-height: 1.4;
+    }
+
+    .post-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff7eb6, #9b6dff);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .post-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 120px;
+      transform: translateX(-50%);
+      background: rgba(24, 19, 31, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 14px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <a href="dinu.html" class="back-link">← Back</a>
+        <div class="title-wrap">
+          <h1>Our Special Notes ♡</h1>
+          <p>Special notices, reminders &amp; memories</p>
+        </div>
+        <span id="noticeCount" class="badge-count">0 Notices</span>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search notices, titles, or dates...">
+        <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">×</button>
+      </div>
+    </header>
+
+    <main id="noticeStream" class="notice-stream" aria-live="polite"></main>
+
+    <div id="previewBar" class="preview-bar">
+      <img id="previewImg" src="" alt="Attachment preview">
+      <div class="preview-info" id="previewName">Photo attached</div>
+      <button type="button" id="removePreviewBtn" class="notice-btn">Remove</button>
+    </div>
+
+    <form id="noticeForm" class="composer-box">
+      <div class="composer-top">
+        <input type="text" id="noticeTitleInput" class="notice-title-input" placeholder="Notice title (optional, e.g., Anniversary Plan)..." maxlength="90">
+        <label class="pin-toggle">
+          <input type="checkbox" id="pinNoticeCheckbox">
+          <span>Pin Notice</span>
+        </label>
+      </div>
+
+      <div class="composer-main">
+        <label class="icon-btn" title="Take photo" aria-label="Take photo">
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" class="sr-only">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </label>
+
+        <label class="icon-btn" title="Attach image" aria-label="Attach image">
+          <input type="file" id="galleryInput" accept="image/*" class="sr-only">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 21"></path>
+          </svg>
+        </label>
+
+        <button type="button" id="micBtn" class="icon-btn" title="Voice note (speech to text)" aria-label="Voice note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+
+        <textarea id="noticeInput" placeholder="Write a special notice..." maxlength="2000" rows="1"></textarea>
+        <button type="submit" class="post-btn">Post Notice</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status"></div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <img id="lightboxImg" src="" alt="Full size notice photo">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://wizostrzydjcvbbaciev.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_avTEVuD7Vm8YAWOWfOifkA_UGTsy9If";
+    const BUCKET_NAME = "note-images";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const noticeStream = document.getElementById("noticeStream");
+    const noticeCount = document.getElementById("noticeCount");
+    const noticeForm = document.getElementById("noticeForm");
+    const noticeTitleInput = document.getElementById("noticeTitleInput");
+    const pinNoticeCheckbox = document.getElementById("pinNoticeCheckbox");
+    const noticeInput = document.getElementById("noticeInput");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const cameraInput = document.getElementById("cameraInput");
+    const galleryInput = document.getElementById("galleryInput");
+    const previewBar = document.getElementById("previewBar");
+    const previewImg = document.getElementById("previewImg");
+    const previewName = document.getElementById("previewName");
+    const removePreviewBtn = document.getElementById("removePreviewBtn");
+    const micBtn = document.getElementById("micBtn");
+    const statusToast = document.getElementById("statusToast");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    let pendingFile = null;
+    let pendingPreviewUrl = null;
+    let allNotices = [];
+    let recognition = null;
+    let isRecording = false;
+
+    function showToast(msg) {
+      statusToast.textContent = msg;
+      statusToast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => statusToast.classList.remove("show"), 2400);
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleString();
+      } catch {
+        return iso || "";
+      }
+    }
+
+    function clearPendingImage() {
+      if (pendingPreviewUrl) {
+        URL.revokeObjectURL(pendingPreviewUrl);
+        pendingPreviewUrl = null;
+      }
+      pendingFile = null;
+      previewImg.src = "";
+      previewBar.classList.remove("show");
+    }
+
+    async function fetchNotices() {
+      const { data, error } = await supabaseClient
+        .from("notices")
+        .select("*")
+        .order("pinned", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        showToast("Could not load notices.");
+        return;
+      }
+      allNotices = data || [];
+      renderNotices();
+    }
+
+    function renderNotices() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("show", q.length > 0);
+      noticeCount.textContent = `${allNotices.length} ${allNotices.length === 1 ? "Notice" : "Notices"}`;
+
+      const filtered = q
+        ? allNotices.filter((n) =>
+            (n.title || "").toLowerCase().includes(q) ||
+            (n.content || "").toLowerCase().includes(q) ||
+            formatDate(n.created_at).toLowerCase().includes(q)
+          )
+        : allNotices;
+
+      noticeStream.innerHTML = "";
+
+      if (!filtered.length) {
+        noticeStream.innerHTML = `
+          <div class="empty-state">
+            <h2>${q ? "No matching notices" : "No notices yet ♡"}</h2>
+            <p>${q ? "Try another word." : "Post a notice, attach a photo, or tap the mic."}</p>
+          </div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `notice-card${item.pinned ? " pinned" : ""}`;
+
+        const head = document.createElement("div");
+        head.className = "notice-head";
+
+        const tags = document.createElement("div");
+        tags.className = "notice-tags";
+
+        const tag = document.createElement("span");
+        tag.className = "notice-tag";
+        tag.textContent = "Notice";
+        tags.appendChild(tag);
+
+        if (item.pinned) {
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "notice-tag pin-badge";
+          pinBadge.textContent = "Pinned";
+          tags.appendChild(pinBadge);
+        }
+
+        head.appendChild(tags);
+        card.appendChild(head);
+
+        if (item.title) {
+          const h3 = document.createElement("h3");
+          h3.className = "notice-heading";
+          h3.textContent = item.title;
+          card.appendChild(h3);
+        }
+
+        if (item.image_url) {
+          const img = document.createElement("img");
+          img.className = "notice-image";
+          img.src = item.image_url;
+          img.alt = item.title || "Notice photo";
+          img.loading = "lazy";
+          img.addEventListener("click", () => {
+            lightboxImg.src = item.image_url;
+            lightbox.classList.add("open");
+          });
+          card.appendChild(img);
+        }
+
+        if (item.content) {
+          const p = document.createElement("p");
+          p.className = "notice-text";
+          p.textContent = item.content;
+          card.appendChild(p);
+        }
+
+        const foot = document.createElement("div");
+        foot.className = "notice-foot";
+
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = formatDate(item.created_at);
+
+        const actions = document.createElement("div");
+        actions.className = "notice-actions";
+
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = "notice-btn";
+        pinBtn.textContent = item.pinned ? "Unpin" : "Pin";
+        pinBtn.addEventListener("click", async () => {
+          const { error } = await supabaseClient
+            .from("notices")
+            .update({ pinned: !item.pinned })
+            .eq("id", item.id);
+          if (error) return showToast("Pin update failed.");
+          await fetchNotices();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "notice-btn";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm("Delete this notice?")) return;
+          const { error } = await supabaseClient
+            .from("notices")
+            .delete()
+            .eq("id", item.id);
+          if (error) return showToast("Delete failed.");
+          await fetchNotices();
+          showToast("Notice deleted");
+        });
+
+        actions.append(pinBtn, delBtn);
+        foot.append(dateSpan, actions);
+        card.appendChild(foot);
+        noticeStream.appendChild(card);
+      });
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
+      pendingFile = file;
+      pendingPreviewUrl = URL.createObjectURL(file);
+      previewImg.src = pendingPreviewUrl;
+      previewName.textContent = file.name || "Attached photo";
+      previewBar.classList.add("show");
+    }
+
+    cameraInput.addEventListener("change", (e) => {
+      handleImageFile(e.target.files?.[0]);
+      e.target.value = "";
+    });
+
+    galleryInput.addEventListener("change", (e) => {
+      handleImageFile(e.target.files?.[0]);
+      e.target.value = "";
+    });
+
+    removePreviewBtn.addEventListener("click", clearPendingImage);
+
+    async function uploadImage(file) {
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await supabaseClient.storage.from(BUCKET_NAME).upload(path, file, {
+        cacheControl: "3600",
+        upsert: false
+      });
+      if (error) throw error;
+      const { data } = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = "si-LK";
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        isRecording = true;
+        micBtn.classList.add("recording");
+        showToast("Listening...");
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0]?.[0]?.transcript || "";
+        if (transcript) {
+          noticeInput.value = noticeInput.value ? `${noticeInput.value} ${transcript}` : transcript;
+          noticeInput.dispatchEvent(new Event("input"));
+        }
+      };
+      recognition.onerror = () => showToast("Mic permission denied or unavailable.");
+      recognition.onend = () => {
+        isRecording = false;
+        micBtn.classList.remove("recording");
+      };
+    }
+
+    micBtn.addEventListener("click", () => {
+      if (!recognition) return showToast("Voice typing isn't supported on this browser.");
+      isRecording ? recognition.stop() : recognition.start();
+    });
+
+    searchInput.addEventListener("input", renderNotices);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderNotices();
+      searchInput.focus();
+    });
+
+    noticeInput.addEventListener("input", () => {
+      noticeInput.style.height = "auto";
+      noticeInput.style.height = `${Math.min(noticeInput.scrollHeight, 130)}px`;
+    });
+
+    noticeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = noticeTitleInput.value.trim();
+      const content = noticeInput.value.trim();
+      if (!title && !content && !pendingFile) {
+        return showToast("Write a notice or attach a photo first.");
+      }
+
+      const submitBtn = noticeForm.querySelector(".post-btn");
+      submitBtn.disabled = true;
+
+      try {
+        let image_url = null;
+        if (pendingFile) {
+          image_url = await uploadImage(pendingFile);
+        }
+
+        const { error } = await supabaseClient.from("notices").insert({
+          title,
+          content,
+          pinned: pinNoticeCheckbox.checked,
+          image_url
+        });
+
+        if (error) throw error;
+
+        noticeTitleInput.value = "";
+        noticeInput.value = "";
+        noticeInput.style.height = "auto";
+        pinNoticeCheckbox.checked = false;
+        clearPendingImage();
+
+        await fetchNotices();
+        showToast("Notice posted ♡");
+      } catch {
+        showToast("Failed to post notice. Check bucket & policies.");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    supabaseClient
+      .channel("public:notices")
+      .on("postgres_changes", { event: "*", schema: "public", table: "notices" }, () => {
+        fetchNotices();
+      })
+      .subscribe();
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    fetchNotices();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinu &amp; Sanu ♡</title>
+  <link rel="stylesheet" href="dinu.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <meta name="description" content="This is Our Little World.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dinu-Sanu">
+  <meta property="og:description" content="Our Little World.">
+  <meta property="og:image" content="image.png">
+  <meta property="og:url" content="https://sdcreations452.github.io/Sanu-Dinu/">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <script>
+    if (sessionStorage.getItem("dinuSanuUnlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+</head>
+<body>
+
+  <div id="specialEffectLayer" class="special-effect-layer" aria-hidden="true"></div>
+
+  <!-- SPECIAL DAY AD MODAL -->
+  <div id="specialAdModal" class="special-ad-modal" hidden role="dialog" aria-modal="true" aria-labelledby="specialAdTitle">
+    <div class="special-ad-card">
+      <button type="button" id="closeSpecialAd" class="special-ad-close" aria-label="Close special card">×</button>
+      <span class="special-ad-tag">✧ SPECIAL DAY EDITION ✧</span>
+      <div class="special-ad-img-wrap">
+        <img id="specialAdImage" src="" alt="Special Day Card">
+      </div>
+      <h3 id="specialAdTitle"></h3>
+      <p id="specialAdSubtitle"></p>
+      <button type="button" id="specialAdAction" class="special-ad-btn">Continue to Our World ♡</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContent" style="display: block;">
+    <header class="hero">
+      <div id="specialBanner" class="special-banner" hidden>
+        <span id="specialIcon">✦</span>
+        <span id="specialText"></span>
+        <button type="button" id="openSpecialAdBtn" class="special-banner-btn">View Card</button>
+      </div>
+
+      <p class="small-title">OUR LITTLE UNIVERSE</p>
+      <h1>Dinu &amp; Sanu</h1>
+      <p class="subtitle">Two hearts. One journey. Endless memories.</p>
+
+      <div class="date-box">
+        <span class="date-heading">✧ OUR LOVE STORY BEGAN ✧</span>
+
+        <div class="start-date-boxes">
+          <div class="date-unit-box">
+            <span class="unit-num">12</span>
+            <span class="unit-label">DAY</span>
+          </div>
+          <span class="date-dot">•</span>
+          <div class="date-unit-box">
+            <span class="unit-num">08</span>
+            <span class="unit-label">MONTH</span>
+          </div>
+          <span class="date-dot">•</span>
+          <div class="date-unit-box">
+            <span class="unit-num">2025</span>
+            <span class="unit-label">YEAR</span>
+          </div>
+        </div>
+
+        <div class="date-divider"></div>
+
+        <p class="date-caption">Together for</p>
+        <div id="loveCounter" class="counter-boxes">Loading...</div>
+        <p id="totalDaysText" class="total-days-badge">Loading total days...</p>
+        <p class="date-ending">And every day is a new chapter. ♡</p>
+        <div class="date-decoration">✧ ♡ ✧</div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-symbol">✿</div>
+      <h2>Our Memories</h2>
+      <p class="description">Little moments, unforgettable memories.</p>
+      <a href="dinu-gallery.html" class="gallery-link">
+        <span>♡</span> Enter Our Gallery <span>✧</span>
+      </a>
+    </section>
+
+    <section class="section">
+      <div class="section-symbol">✉</div>
+      <h2>Our Little Notes</h2>
+      <p class="description">Words that make our hearts happy.</p>
+
+      <div class="message-input-box">
+        <textarea id="messageInput" placeholder="Write something special for each other..." maxlength="2000"></textarea>
+        <button id="saveMessage" class="upload-btn">Save Our Note ♡</button>
+      </div>
+
+      <div id="messages"></div>
+    </section>
+
+    <footer>
+      <div class="footer-decoration">✧ ♡ ✧</div>
+      <h2>Dinu &amp; Sanu</h2>
+      <p>My favorite place is wherever we are together.</p>
+      <div class="footer-heart">♡</div>
+      <p class="copyright">A little world made for two.</p>
+    </footer>
+  </main>
+
+  <script src="dinu.js"></script>
+</body>
+</html>

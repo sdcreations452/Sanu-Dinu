@@ -47,7 +47,7 @@ const SPECIAL_DAYS = {
     }
 };
 
-// 1. PASSWORD
+// 1. PASSWORD (optional if #splash exists on the same page)
 const splash = document.getElementById("splash");
 const mainContent = document.getElementById("mainContent");
 const passwordInput = document.getElementById("passwordInput");
@@ -58,8 +58,9 @@ let activeSpecialConfig = null;
 let specialAdShown = false;
 
 function checkPassword() {
+    if (!passwordInput || !splash || !mainContent) return;
     if (passwordInput.value === correctPassword) {
-        passwordError.classList.remove("show");
+        passwordError?.classList.remove("show");
         splash.classList.add("hide");
         mainContent.style.display = "block";
         passwordInput.value = "";
@@ -69,16 +70,18 @@ function checkPassword() {
             setTimeout(() => openSpecialAd(activeSpecialConfig), 300);
         }
     } else {
-        passwordError.classList.add("show");
+        passwordError?.classList.add("show");
         passwordInput.value = "";
         passwordInput.focus();
     }
 }
 
-enterBtn.addEventListener("click", checkPassword);
-passwordInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") checkPassword();
-});
+if (enterBtn && passwordInput) {
+    enterBtn.addEventListener("click", checkPassword);
+    passwordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkPassword();
+    });
+}
 
 // 2. COUNTER
 function updateLoveCounter() {
@@ -86,6 +89,7 @@ function updateLoveCounter() {
     const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const counter = document.getElementById("loveCounter");
     const totalDaysText = document.getElementById("totalDaysText");
+    if (!counter || !totalDaysText) return;
 
     if (now < startDate) {
         const left = Math.ceil((startDate - now) / 86400000);
@@ -121,14 +125,17 @@ updateLoveCounter();
 // 3. SPECIAL DAYS & AD
 function openSpecialAd(cfg) {
     if (!cfg) return;
+    const modal = document.getElementById("specialAdModal");
+    if (!modal) return;
     document.getElementById("specialAdImage").src = cfg.image;
     document.getElementById("specialAdTitle").textContent = cfg.title;
     document.getElementById("specialAdSubtitle").textContent = cfg.subtitle;
-    document.getElementById("specialAdModal").hidden = false;
+    modal.hidden = false;
 }
 
 function closeSpecialAd() {
-    document.getElementById("specialAdModal").hidden = true;
+    const modal = document.getElementById("specialAdModal");
+    if (modal) modal.hidden = true;
 }
 
 function applySpecialDay() {
@@ -139,110 +146,122 @@ function applySpecialDay() {
 
     const banner = document.getElementById("specialBanner");
     const layer = document.getElementById("specialEffectLayer");
-    layer.innerHTML = "";
+    if (layer) layer.innerHTML = "";
 
     if (!cfg) {
-        banner.hidden = true;
+        if (banner) banner.hidden = true;
         return;
     }
 
-    document.getElementById("specialIcon").textContent = cfg.icon;
-    document.getElementById("specialText").textContent = cfg.message;
-    banner.hidden = false;
-
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 12; i++) {
-        const el = document.createElement("span");
-        el.className = "special-particle";
-        el.textContent = cfg.particles[i % cfg.particles.length];
-        const dur = 7 + (i % 5) * 1.5;
-        el.style.left = `${(i * 8.3) % 96}%`;
-        el.style.fontSize = `${18 + (i % 3) * 5}px`;
-        el.style.animationDuration = `${dur}s`;
-        el.style.animationDelay = `${-(i * 1.1)}s`;
-        frag.appendChild(el);
+    if (banner) {
+        document.getElementById("specialIcon").textContent = cfg.icon;
+        document.getElementById("specialText").textContent = cfg.message;
+        banner.hidden = false;
     }
-    layer.appendChild(frag);
+
+    if (layer) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 12; i++) {
+            const el = document.createElement("span");
+            el.className = "special-particle";
+            el.textContent = cfg.particles[i % cfg.particles.length];
+            const dur = 7 + (i % 5) * 1.5;
+            el.style.left = `${(i * 8.3) % 96}%`;
+            el.style.fontSize = `${18 + (i % 3) * 5}px`;
+            el.style.animationDuration = `${dur}s`;
+            el.style.animationDelay = `${-(i * 1.1)}s`;
+            frag.appendChild(el);
+        }
+        layer.appendChild(frag);
+    }
+
+    if (!splash && sessionStorage.getItem("dinuSanuShowSpecialAd") === "true" && !specialAdShown) {
+        sessionStorage.removeItem("dinuSanuShowSpecialAd");
+        specialAdShown = true;
+        setTimeout(() => openSpecialAd(cfg), 350);
+    }
 }
 applySpecialDay();
 
-document.getElementById("closeSpecialAd").addEventListener("click", closeSpecialAd);
-document.getElementById("specialAdAction").addEventListener("click", closeSpecialAd);
-document.getElementById("openSpecialAdBtn").addEventListener("click", () => openSpecialAd(activeSpecialConfig));
+document.getElementById("closeSpecialAd")?.addEventListener("click", closeSpecialAd);
+document.getElementById("specialAdAction")?.addEventListener("click", closeSpecialAd);
+document.getElementById("openSpecialAdBtn")?.addEventListener("click", () => openSpecialAd(activeSpecialConfig));
 
-// 4. PHOTOS (IndexedDB)
+// 4. PHOTOS (IndexedDB - runs only when gallery elements exist)
 const photoInput = document.getElementById("photoInput");
 const gallery = document.getElementById("gallery");
 let db, photoURLs = [];
 
-function openPhotoDB() {
-    return new Promise((resolve, reject) => {
-        const req = indexedDB.open("DinuLoveGallery", 1);
-        req.onupgradeneeded = (e) => {
-            if (!e.target.result.objectStoreNames.contains("photos")) {
-                e.target.result.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
-            }
-        };
-        req.onsuccess = () => { db = req.result; resolve(db); };
-        req.onerror = () => reject(req.error);
-    });
-}
-
-function renderGallery(photos) {
-    photoURLs.forEach((u) => URL.revokeObjectURL(u));
-    photoURLs = [];
-    gallery.innerHTML = "";
-
-    if (!photos.length) {
-        gallery.innerHTML = `<div class="empty"><span>♡</span><p>Our memories will appear here.</p></div>`;
-        return;
+if (photoInput && gallery) {
+    function openPhotoDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open("DinuLoveGallery", 1);
+            req.onupgradeneeded = (e) => {
+                if (!e.target.result.objectStoreNames.contains("photos")) {
+                    e.target.result.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
+                }
+            };
+            req.onsuccess = () => { db = req.result; resolve(db); };
+            req.onerror = () => reject(req.error);
+        });
     }
 
-    const frag = document.createDocumentFragment();
-    photos.forEach((p) => {
-        const card = document.createElement("div");
-        card.className = "photo-card";
-        const img = document.createElement("img");
-        const url = URL.createObjectURL(p.image);
-        photoURLs.push(url);
-        img.src = url;
-        img.alt = "Dinu and Sanu memory";
-        img.loading = "lazy";
+    function renderGallery(photos) {
+        photoURLs.forEach((u) => URL.revokeObjectURL(u));
+        photoURLs = [];
+        gallery.innerHTML = "";
 
-        const btn = document.createElement("button");
-        btn.className = "delete-photo";
-        btn.textContent = "×";
-        btn.onclick = async () => {
-            if (!confirm("Delete this memory?")) return;
-            const tx = db.transaction("photos", "readwrite");
-            tx.objectStore("photos").delete(p.id);
-            tx.oncomplete = loadGallery;
-        };
+        if (!photos.length) {
+            gallery.innerHTML = `<div class="empty"><span>♡</span><p>Our memories will appear here.</p></div>`;
+            return;
+        }
 
-        card.append(img, btn);
-        frag.appendChild(card);
+        const frag = document.createDocumentFragment();
+        photos.forEach((p) => {
+            const card = document.createElement("div");
+            card.className = "photo-card";
+            const img = document.createElement("img");
+            const url = URL.createObjectURL(p.image);
+            photoURLs.push(url);
+            img.src = url;
+            img.alt = "Dinu and Sanu memory";
+            img.loading = "lazy";
+
+            const btn = document.createElement("button");
+            btn.className = "delete-photo";
+            btn.textContent = "×";
+            btn.onclick = async () => {
+                if (!confirm("Delete this memory?")) return;
+                const tx = db.transaction("photos", "readwrite");
+                tx.objectStore("photos").delete(p.id);
+                tx.oncomplete = loadGallery;
+            };
+
+            card.append(img, btn);
+            frag.appendChild(card);
+        });
+        gallery.appendChild(frag);
+    }
+
+    function loadGallery() {
+        const tx = db.transaction("photos", "readonly");
+        const req = tx.objectStore("photos").getAll();
+        req.onsuccess = () => renderGallery(req.result);
+    }
+
+    photoInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files).filter((f) => f.type.startsWith("image/"));
+        if (!files.length) return;
+        const tx = db.transaction("photos", "readwrite");
+        const store = tx.objectStore("photos");
+        files.forEach((file) => store.add({ image: file, date: new Date().toISOString() }));
+        tx.oncomplete = () => { loadGallery(); photoInput.value = ""; };
     });
-    gallery.appendChild(frag);
+
+    openPhotoDB().then(loadGallery).catch(() => {
+        gallery.textContent = "Gallery storage is unavailable in this browser.";
+    });
 }
-
-function loadGallery() {
-    const tx = db.transaction("photos", "readonly");
-    const req = tx.objectStore("photos").getAll();
-    req.onsuccess = () => renderGallery(req.result);
-}
-
-photoInput.addEventListener("change", (e) => {
-    const files = Array.from(e.target.files).filter((f) => f.type.startsWith("image/"));
-    if (!files.length) return;
-    const tx = db.transaction("photos", "readwrite");
-    const store = tx.objectStore("photos");
-    files.forEach((file) => store.add({ image: file, date: new Date().toISOString() }));
-    tx.oncomplete = () => { loadGallery(); photoInput.value = ""; };
-});
-
-openPhotoDB().then(loadGallery).catch(() => {
-    gallery.textContent = "Gallery storage is unavailable in this browser.";
-});
 
 // 5. NOTES
 const messageInput = document.getElementById("messageInput");
@@ -251,6 +270,7 @@ const messagesContainer = document.getElementById("messages");
 let messages = JSON.parse(localStorage.getItem("dinuLoveMessages") || "[]");
 
 function displayMessages() {
+    if (!messagesContainer) return;
     messagesContainer.innerHTML = "";
     messages.forEach((m, i) => {
         const card = document.createElement("div");
@@ -273,13 +293,15 @@ function displayMessages() {
     });
 }
 
-saveMessage.addEventListener("click", () => {
-    const text = messageInput.value.trim();
-    if (!text) return alert("Please write a little note first.");
-    messages.unshift({ text, date: new Date().toLocaleString() });
-    localStorage.setItem("dinuLoveMessages", JSON.stringify(messages));
-    messageInput.value = "";
-    displayMessages();
-});
+if (saveMessage && messageInput) {
+    saveMessage.addEventListener("click", () => {
+        const text = messageInput.value.trim();
+        if (!text) return alert("Please write a little note first.");
+        messages.unshift({ text, date: new Date().toLocaleString() });
+        localStorage.setItem("dinuLoveMessages", JSON.stringify(messages));
+        messageInput.value = "";
+        displayMessages();
+    });
+}
 
 displayMessages();

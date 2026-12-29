@@ -1,155 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2b0924">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinu &amp; Sanu ♡</title>
+  <link rel="stylesheet" href="dinu.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <title>Dinu &amp; Sanu ♡</title>
+  <meta name="description" content="This is Our Little World.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dinu-Sanu">
+  <meta property="og:description" content="Our Little World.">
+  <meta property="og:image" content="image.png">
+  <meta property="og:url" content="https://sdcreations452.github.io/Sanu-Dinu/">
+  <link rel="icon" type="image/png" href="logo.png">
 
-    <link rel="stylesheet" href="dinu.css">
+  <style>
+    .love-loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #2b0f1e 0%, #12050c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    .love-loader-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
 
-    <meta name="description" content="This is Our Little World.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Dinu-Sanu">
-    <meta property="og:description" content="Our Little World.">
-    <meta property="og:image" content="image.png">
-    <meta property="og:url" content="https://sdcreations452.github.io/Sanu-Dinu/">
-    <link rel="icon" type="image/png" href="logo.png">
+    .beating-heart {
+      font-size: 4.5rem;
+      color: #ff4d8d;
+      text-shadow: 0 0 25px rgba(255, 77, 141, 0.85), 0 0 55px rgba(255, 77, 141, 0.45);
+      animation: heartBeat 1.05s infinite ease-in-out;
+      margin-bottom: 16px;
+      z-index: 2;
+    }
+
+    .loader-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.65rem;
+      letter-spacing: 0.6px;
+      color: #ffd6e5;
+      margin-bottom: 6px;
+      z-index: 2;
+    }
+
+    .loader-subtitle {
+      font-size: 0.92rem;
+      color: #f4acc5;
+      margin-bottom: 22px;
+      z-index: 2;
+    }
+
+    .love-progress-wrap {
+      width: 240px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .love-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff758c, #ff4d8d, #ffc2d1);
+      border-radius: 999px;
+      box-shadow: 0 0 12px #ff4d8d;
+      transition: width 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 118, 168, 0.72);
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #passwordError {
+      display: none;
+    }
+
+    #passwordError.show {
+      display: block;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.28); }
+      30% { transform: scale(1.05); }
+      45% { transform: scale(1.22); }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.45) rotate(24deg);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div id="specialEffectLayer" class="special-effect-layer" aria-hidden="true"></div>
+  <!-- PASSWORD SPLASH -->
+  <div id="splash">
+    <div class="splash-content">
+      <div class="top-decoration">✧･ﾟ: *✧･ﾟ</div>
 
-    <!-- SPECIAL DAY AD MODAL -->
-    <div id="specialAdModal" class="special-ad-modal" hidden role="dialog" aria-modal="true" aria-labelledby="specialAdTitle">
-        <div class="special-ad-card">
-            <button type="button" id="closeSpecialAd" class="special-ad-close" aria-label="Close special card">×</button>
-            <span class="special-ad-tag">✧ SPECIAL DAY EDITION ✧</span>
-            <div class="special-ad-img-wrap">
-                <img id="specialAdImage" src="" alt="Special Day Card">
-            </div>
-            <h3 id="specialAdTitle"></h3>
-            <p id="specialAdSubtitle"></p>
-            <button type="button" id="specialAdAction" class="special-ad-btn">Continue to Our World ♡</button>
-        </div>
+      <div class="splash-logo-wrap">
+        <img
+          src="image.png"
+          alt="Dinu and Sanu Logo"
+          class="splash-logo"
+          onerror="this.style.display='none'; document.getElementById('splashFallbackHeart').style.display='flex';"
+        >
+        <div id="splashFallbackHeart" class="splash-heart" style="display: none;">♡</div>
+        <span class="splash-badge-heart" aria-hidden="true">♡</span>
+      </div>
+
+      <p class="welcome-label">A LITTLE WORLD OF TWO</p>
+      <h1>Dinu &amp; Sanu</h1>
+      <p class="splash-description">Two hearts, one beautiful story.</p>
+
+      <div class="password-box">
+        <label for="passwordInput">Enter Our Secret Password</label>
+        <input type="password" id="passwordInput" placeholder="Enter password..." autocomplete="off">
+        <button id="enterBtn" type="button">Enter Our World ♡</button>
+        <p id="passwordError">Incorrect password. Try again.</p>
+      </div>
+
+      <div class="bottom-decoration">Made with love, for us.</div>
     </div>
+  </div>
 
-    <!-- PASSWORD SPLASH -->
-    <div id="splash">
-        <div class="splash-content">
-            <div class="top-decoration">✧･ﾟ: *✧･ﾟ</div>
-
-            <div class="splash-logo-wrap">
-                <img
-                    src="image.png"
-                    alt="Dinu and Sanu Logo"
-                    class="splash-logo"
-                    onerror="this.style.display='none'; document.getElementById('splashFallbackHeart').style.display='flex';"
-                >
-                <div id="splashFallbackHeart" class="splash-heart" style="display: none;">♡</div>
-                <span class="splash-badge-heart" aria-hidden="true">♡</span>
-            </div>
-
-            <p class="welcome-label">A LITTLE WORLD OF TWO</p>
-            <h1>Dinu &amp; Sanu</h1>
-            <p class="splash-description">Two hearts, one beautiful story.</p>
-
-            <div class="password-box">
-                <label for="passwordInput">Enter Our Secret Password</label>
-                <input type="password" id="passwordInput" placeholder="Enter password..." autocomplete="off">
-                <button id="enterBtn">Enter Our World ♡</button>
-                <p id="passwordError">Incorrect password. Try again.</p>
-            </div>
-
-            <div class="bottom-decoration">Made with love, for us.</div>
-        </div>
+  <!-- LOVE LOADING OVERLAY -->
+  <div id="loveLoader" class="love-loader-overlay" aria-hidden="true">
+    <div class="beating-heart">♥</div>
+    <div class="loader-title">Unlocking Our Little World...</div>
+    <div class="loader-subtitle">Preparing memories for Dinu &amp; Sanu ♡</div>
+    <div class="love-progress-wrap">
+      <div id="loveProgressBar" class="love-progress-bar"></div>
     </div>
+  </div>
 
-    <!-- MAIN CONTENT -->
-    <main id="mainContent">
-        <header class="hero">
-            <div id="specialBanner" class="special-banner" hidden>
-                <span id="specialIcon">✦</span>
-                <span id="specialText"></span>
-                <button type="button" id="openSpecialAdBtn" class="special-banner-btn">View Card</button>
-            </div>
+  <script>
+    const correctPassword = "sd0812";
 
-            <p class="small-title">OUR LITTLE UNIVERSE</p>
-            <h1>Dinu &amp; Sanu</h1>
-            <p class="subtitle">Two hearts. One journey. Endless memories.</p>
+    const splash = document.getElementById("splash");
+    const passwordInput = document.getElementById("passwordInput");
+    const enterBtn = document.getElementById("enterBtn");
+    const passwordError = document.getElementById("passwordError");
+    const loveLoader = document.getElementById("loveLoader");
+    const loveProgressBar = document.getElementById("loveProgressBar");
 
-            <div class="date-box">
-                <span class="date-heading">✧ OUR LOVE STORY BEGAN ✧</span>
+    let isUnlocking = false;
 
-                <div class="start-date-boxes">
-                    <div class="date-unit-box">
-                        <span class="unit-num">12</span>
-                        <span class="unit-label">DAY</span>
-                    </div>
-                    <span class="date-dot">•</span>
-                    <div class="date-unit-box">
-                        <span class="unit-num">08</span>
-                        <span class="unit-label">MONTH</span>
-                    </div>
-                    <span class="date-dot">•</span>
-                    <div class="date-unit-box">
-                        <span class="unit-num">2025</span>
-                        <span class="unit-label">YEAR</span>
-                    </div>
-                </div>
+    function spawnFloatingHearts() {
+      const hearts = ["♡", "♥", "❤", "💕", "✨"];
+      const interval = setInterval(() => {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = `${Math.random() * 96}%`;
+        heart.style.fontSize = `${Math.floor(Math.random() * 18 + 14)}px`;
+        heart.style.animationDuration = `${(Math.random() * 1.8 + 2.2).toFixed(2)}s`;
+        loveLoader.appendChild(heart);
 
-                <div class="date-divider"></div>
+        setTimeout(() => heart.remove(), 4200);
+      }, 170);
 
-                <p class="date-caption">Together for</p>
-                <div id="loveCounter" class="counter-boxes">Loading...</div>
-                <p id="totalDaysText" class="total-days-badge">Loading total days...</p>
+      setTimeout(() => clearInterval(interval), 2550);
+    }
 
-                <p class="date-ending">And every day is a new chapter. ♡</p>
-                <div class="date-decoration">✧ ♡ ✧</div>
-            </div>
-        </header>
+    function checkPassword() {
+      if (isUnlocking) return;
 
-        <section class="section">
-            <div class="section-symbol">✿</div>
-            <h2>Our Memories</h2>
-            <p class="description">Little moments, unforgettable memories.</p>
+      if (passwordInput.value === correctPassword) {
+        isUnlocking = true;
+        passwordError.classList.remove("show");
+        sessionStorage.setItem("dinuSanuUnlocked", "true");
+        sessionStorage.setItem("dinuSanuShowSpecialAd", "true");
+        passwordInput.value = "";
 
-            <a href="dinu-gallery.html" class="gallery-link">
-                <span>♡</span>
-                Enter Our Gallery
-                <span>✧</span>
-            </a>
+        splash.classList.add("hide");
+        loveLoader.classList.add("active");
+        spawnFloatingHearts();
 
-            
-            </div>
-        </section>
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            loveProgressBar.style.width = "100%";
+          }, 50);
+        });
 
-        <section class="section">
-            <div class="section-symbol">✉</div>
-            <h2>Our Little Notes</h2>
-            <p class="description">Words that make our hearts happy.</p>
+        setTimeout(() => {
+          window.location.href = "interface.html";
+        }, 2700);
+      } else {
+        passwordError.classList.add("show");
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
 
-            <div class="message-input-box">
-                <textarea id="messageInput" placeholder="Write something special for each other..." maxlength="2000"></textarea>
-                <button id="saveMessage" class="upload-btn">Save Our Note ♡</button>
-            </div>
-
-            <div id="messages"></div>
-        </section>
-
-        <footer>
-            <div class="footer-decoration">✧ ♡ ✧</div>
-            <h2>Dinu &amp; Sanu</h2>
-            <p>My favorite place is wherever we are together.</p>
-            <div class="footer-heart">♡</div>
-            <p class="copyright">A little world made for two.</p>
-        </footer>
-    </main>
-
-    <script src="dinu.js"></script>
+    enterBtn.addEventListener("click", checkPassword);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+  </script>
 </body>
 </html>

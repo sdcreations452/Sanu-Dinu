@@ -22,7 +22,7 @@
     }
   </script>
 
-  <!-- Background Image & Falling Hearts Styles -->
+  <!-- Background Image, Notes Badge & Falling Hearts Styles -->
   <style>
     body {
       position: relative;
@@ -38,13 +38,35 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-image: url('https://i.ibb.co/pjyTG8F7/1798533901556.jpg');
+      background-image: url("https://i.ibb.co/pjyTG8F7/1798533901556.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       opacity: 0.22; /* පින්තූරයේ පැහැදිලි බව (0.1 සිට 0.5 අතර වෙනස් කර බලන්න) */
       z-index: -2;
       pointer-events: none;
+    }
+
+    /* Notification Badge for Special Notes */
+    .gallery-link {
+      position: relative;
+    }
+
+    .notes-badge {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #ff2e74;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 22px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(255, 46, 116, 0.8);
     }
 
     /* Falling Hearts Container */
@@ -163,9 +185,9 @@
       <div class="section-symbol">✉</div>
       <h2>Our Little Notes</h2>
       <p class="description">Words that make our hearts happy.</p>
-
-      <a href="notes.html" class="gallery-link">
+      <a href="notes.html" id="specialNotesLink" class="gallery-link">
         <span>♡</span> Our special Notes <span>✧</span>
+        <span id="specialNotesBadge" class="notes-badge" hidden>1</span>
       </a>
     </section>
 
@@ -180,33 +202,61 @@
 
   <script src="dinu.js"></script>
 
+  <!-- Special Notes One-Time Badge Script -->
+  <script>
+    (function () {
+      const badge = document.getElementById("specialNotesBadge");
+      const link = document.getElementById("specialNotesLink");
+      if (!badge || !link) return;
+
+      const SHOWN_KEY = "dinuSanuNotesNotifShown";
+      const READ_KEY = "dinuSanuNotesNotifRead";
+
+      const alreadyRead = localStorage.getItem(READ_KEY) === "true";
+      const alreadyShownOnce = localStorage.getItem(SHOWN_KEY) === "true";
+
+      // එක පාරක් විතරක් mark එක පෙන්වන්න
+      if (!alreadyRead && !alreadyShownOnce) {
+        localStorage.setItem(SHOWN_KEY, "true");
+        badge.textContent = "1";
+        badge.hidden = false;
+      }
+
+      // Notes බැලුවට පස්සේ නැති කරන්න
+      link.addEventListener("click", function () {
+        localStorage.setItem(READ_KEY, "true");
+        badge.hidden = true;
+      });
+    })();
+  </script>
+
   <!-- Falling Hearts Script -->
   <script>
-    (function() {
-      const container = document.getElementById('fallingHeartsLayer');
-      const heartSymbols = ['♡', '♥', '❤'];
+    (function () {
+      const container = document.getElementById("fallingHeartsLayer");
+      const heartSymbols = ["♡", "♥", "❤"];
 
       function createHeart() {
-        const heart = document.createElement('span');
-        heart.classList.add('tiny-heart');
+        const heart = document.createElement("span");
+        heart.classList.add("tiny-heart");
         heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
 
         // ඉතා කුඩා size (8px සිට 14px අතර)
         const size = Math.random() * 6 + 8;
-        heart.style.fontSize = size + 'px';
+        heart.style.fontSize = size + "px";
 
         // තිරයේ ඕනෑම තැනකින් පටන් ගැනීමට
-        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.left = Math.random() * 100 + "vw";
 
         // හෙමීට වැටීමට (තත්පර 10 සිට 18 අතර කාලයක්)
         const duration = Math.random() * 8 + 10;
-        heart.style.animationDuration = duration + 's';
+        heart.style.animationDuration = duration + "s";
 
         // දෙපැත්තට පැද්දෙන ප්‍රමාණය සහ opacity එක
-        const sway = (Math.random() - 0.5) * 80 + 'px';
+        const sway = (Math.random() - 0.5) * 80 + "px";
         const maxOpacity = (Math.random() * 0.4 + 0.35).toFixed(2);
-        heart.style.setProperty('--sway', sway);
-        heart.style.setProperty('--max-opacity', maxOpacity);
+        heart.style.setProperty("--sway", sway);
+        heart.style.setProperty("--max-opacity", maxOpacity);
 
         container.appendChild(heart);
 

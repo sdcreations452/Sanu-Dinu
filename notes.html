@@ -61,19 +61,22 @@
       gap: 12px;
     }
 
-    /* Top bar */
+    /* Top bar (narrower & centered) */
     .topbar {
       position: sticky;
       top: 10px;
       z-index: 20;
+      width: 100%;
+      max-width: 560px;
+      align-self: center;
       background: var(--bg-panel);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
 
@@ -81,14 +84,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .back-link {
       color: var(--text);
       text-decoration: none;
-      font-size: 13px;
-      padding: 7px 12px;
+      font-size: 12.5px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid var(--border);
@@ -102,24 +105,25 @@
     .title-wrap {
       text-align: center;
       flex: 1;
+      min-width: 0;
     }
 
     .title-wrap h1 {
       font-family: "Playfair Display", serif;
-      font-size: 19px;
+      font-size: 17.5px;
       font-weight: 700;
       letter-spacing: 0.3px;
     }
 
     .title-wrap p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
     }
 
     .badge-count {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(255, 142, 199, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.24);
@@ -134,7 +138,7 @@
       background: rgba(16, 12, 24, 0.42);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 7px 11px;
     }
 
     .search-box input {
@@ -143,13 +147,13 @@
       border: none;
       outline: none;
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
       font-family: inherit;
     }
 
     .search-box input::placeholder,
     .notice-title-input::placeholder,
-    .composer-main textarea::placeholder {
+    .wa-input-pill textarea::placeholder {
       color: rgba(251, 248, 255, 0.72);
     }
 
@@ -262,6 +266,13 @@
       display: block;
     }
 
+    .notice-audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      accent-color: var(--accent);
+    }
+
     .notice-text {
       font-size: 14px;
       line-height: 1.55;
@@ -309,6 +320,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 8px 12px;
+      flex-wrap: wrap;
     }
 
     .preview-bar.show {
@@ -324,11 +336,43 @@
 
     .preview-info {
       flex: 1;
+      min-width: 140px;
       font-size: 12px;
       color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    /* Notice composer */
+    /* Recording banner */
+    .rec-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 72, 128, 0.22);
+      border: 1px solid rgba(255, 142, 199, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+    }
+
+    .rec-bar.show {
+      display: flex;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff5c8a;
+      display: inline-block;
+      margin-right: 6px;
+      animation: pulse 1s infinite;
+    }
+
+    /* Notice composer (WhatsApp-style) */
     .composer-box {
       position: sticky;
       bottom: 10px;
@@ -336,11 +380,11 @@
       background: var(--bg-panel);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 10px 12px;
+      border-radius: 24px;
+      padding: 8px 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
@@ -348,33 +392,34 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      padding: 0 4px;
     }
 
     .notice-title-input {
       flex: 1;
-      min-width: 180px;
+      min-width: 0;
       background: rgba(16, 12, 24, 0.36);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 7px 11px;
+      border-radius: 999px;
+      padding: 6px 12px;
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
     }
 
     .pin-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      padding: 7px 11px;
-      border-radius: 11px;
+      gap: 5px;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid var(--border);
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
     }
 
     .composer-main {
@@ -383,37 +428,22 @@
       gap: 8px;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .icon-btn.recording {
-      background: rgba(255, 142, 199, 0.35);
-      border-color: var(--accent);
-      animation: pulse 1.1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
-    .composer-main textarea {
+    .wa-input-pill {
       flex: 1;
-      min-height: 40px;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      background: rgba(16, 12, 24, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 4px 8px 4px 14px;
+    }
+
+    .wa-input-pill textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 36px;
       max-height: 130px;
       resize: none;
       background: transparent;
@@ -422,32 +452,74 @@
       color: var(--text);
       font-family: inherit;
       font-size: 14px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       line-height: 1.4;
     }
 
-    .post-btn {
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 999px;
+    .wa-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding-bottom: 2px;
+    }
+
+    .wa-attach-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .wa-attach-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .wa-send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       border: none;
       background: linear-gradient(135deg, #ff7eb6, #9b6dff);
       color: #fff;
-      font-weight: 600;
-      font-size: 13px;
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
     }
 
-    .post-btn:disabled {
+    .wa-send-btn.mic-mode {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--border);
+    }
+
+    .wa-send-btn.recording {
+      background: #ff4d7d;
+      border-color: #ffd1dc;
+      animation: pulse 1.1s infinite;
+    }
+
+    .wa-send-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
     }
 
     .status-toast {
       position: fixed;
       left: 50%;
-      bottom: 120px;
+      bottom: 130px;
       transform: translateX(-50%);
       background: rgba(24, 19, 31, 0.92);
       border: 1px solid var(--border);
@@ -519,9 +591,20 @@
 
     <main id="noticeStream" class="notice-stream" aria-live="polite"></main>
 
+    <div id="recBar" class="rec-bar">
+      <span><span class="rec-dot"></span>Recording voice note... <strong id="recTimer">0:00</strong></span>
+      <div style="display:flex;gap:10px;">
+        <button type="button" id="cancelRecBtn" class="notice-btn">Cancel</button>
+        <button type="button" id="stopRecBtn" class="notice-btn">Stop</button>
+      </div>
+    </div>
+
     <div id="previewBar" class="preview-bar">
-      <img id="previewImg" src="" alt="Attachment preview">
-      <div class="preview-info" id="previewName">Photo attached</div>
+      <img id="previewImg" src="" alt="Attachment preview" style="display:none;">
+      <div class="preview-info">
+        <span id="previewName">Attachment ready</span>
+        <audio id="previewAudio" controls style="display:none;height:32px;width:100%;"></audio>
+      </div>
       <button type="button" id="removePreviewBtn" class="notice-btn">Remove</button>
     </div>
 
@@ -530,39 +613,47 @@
         <input type="text" id="noticeTitleInput" class="notice-title-input" placeholder="Notice title (optional, e.g., Anniversary Plan)..." maxlength="90">
         <label class="pin-toggle">
           <input type="checkbox" id="pinNoticeCheckbox">
-          <span>Pin Notice</span>
+          <span>Pin</span>
         </label>
       </div>
 
       <div class="composer-main">
-        <label class="icon-btn" title="Take photo" aria-label="Take photo">
-          <input type="file" id="cameraInput" accept="image/*" capture="environment" class="sr-only">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-            <circle cx="12" cy="13" r="4"></circle>
-          </svg>
-        </label>
+        <div class="wa-input-pill">
+          <textarea id="noticeInput" placeholder="Message..." maxlength="2000" rows="1"></textarea>
+          <div class="wa-actions">
+            <label class="wa-attach-btn" title="Take photo" aria-label="Take photo">
+              <input type="file" id="cameraInput" accept="image/*" capture="environment" class="sr-only">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </label>
 
-        <label class="icon-btn" title="Attach image" aria-label="Attach image">
-          <input type="file" id="galleryInput" accept="image/*" class="sr-only">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <path d="m21 15-5-5L5 21"></path>
-          </svg>
-        </label>
+            <label class="wa-attach-btn" title="Attach image" aria-label="Attach image">
+              <input type="file" id="galleryInput" accept="image/*" class="sr-only">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+            </label>
+          </div>
+        </div>
 
-        <button type="button" id="micBtn" class="icon-btn" title="Voice note (speech to text)" aria-label="Voice note">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="submit" id="submitActionBtn" class="wa-send-btn mic-mode" title="Record voice note" aria-label="Record voice note or send">
+          <svg id="micIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
             <line x1="12" y1="19" x2="12" y2="23"></line>
             <line x1="8" y1="23" x2="16" y2="23"></line>
           </svg>
+          <svg id="stopIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+          </svg>
+          <svg id="sendIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"></path>
+          </svg>
         </button>
-
-        <textarea id="noticeInput" placeholder="Write a special notice..." maxlength="2000" rows="1"></textarea>
-        <button type="submit" class="post-btn">Post Notice</button>
       </div>
     </form>
   </div>
@@ -591,20 +682,36 @@
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const cameraInput = document.getElementById("cameraInput");
     const galleryInput = document.getElementById("galleryInput");
+    const recBar = document.getElementById("recBar");
+    const recTimer = document.getElementById("recTimer");
+    const cancelRecBtn = document.getElementById("cancelRecBtn");
+    const stopRecBtn = document.getElementById("stopRecBtn");
     const previewBar = document.getElementById("previewBar");
     const previewImg = document.getElementById("previewImg");
+    const previewAudio = document.getElementById("previewAudio");
     const previewName = document.getElementById("previewName");
     const removePreviewBtn = document.getElementById("removePreviewBtn");
-    const micBtn = document.getElementById("micBtn");
+    const submitActionBtn = document.getElementById("submitActionBtn");
+    const micIcon = document.getElementById("micIcon");
+    const stopIcon = document.getElementById("stopIcon");
+    const sendIcon = document.getElementById("sendIcon");
     const statusToast = document.getElementById("statusToast");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
     let pendingFile = null;
     let pendingPreviewUrl = null;
+    let pendingAudioBlob = null;
+    let pendingAudioExt = "webm";
+    let pendingAudioUrl = null;
     let allNotices = [];
-    let recognition = null;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
     let isRecording = false;
+    let cancelRecordingFlag = false;
+    let recInterval = null;
+    let recSeconds = 0;
 
     function showToast(msg) {
       statusToast.textContent = msg;
@@ -621,14 +728,50 @@
       }
     }
 
-    function clearPendingImage() {
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function syncActionButton() {
+      const hasContent = Boolean(
+        noticeInput.value.trim() ||
+        noticeTitleInput.value.trim() ||
+        pendingFile ||
+        pendingAudioBlob
+      );
+
+      micIcon.style.display = !isRecording && !hasContent ? "block" : "none";
+      stopIcon.style.display = isRecording ? "block" : "none";
+      sendIcon.style.display = !isRecording && hasContent ? "block" : "none";
+
+      submitActionBtn.classList.toggle("mic-mode", !isRecording && !hasContent);
+      submitActionBtn.classList.toggle("recording", isRecording);
+      submitActionBtn.title = isRecording
+        ? "Stop recording"
+        : hasContent
+        ? "Post Notice"
+        : "Record voice note";
+    }
+
+    function clearPendingAttachments() {
       if (pendingPreviewUrl) {
         URL.revokeObjectURL(pendingPreviewUrl);
         pendingPreviewUrl = null;
       }
+      if (pendingAudioUrl) {
+        URL.revokeObjectURL(pendingAudioUrl);
+        pendingAudioUrl = null;
+      }
       pendingFile = null;
+      pendingAudioBlob = null;
       previewImg.src = "";
+      previewImg.style.display = "none";
+      previewAudio.src = "";
+      previewAudio.style.display = "none";
       previewBar.classList.remove("show");
+      syncActionButton();
     }
 
     async function fetchNotices() {
@@ -665,7 +808,7 @@
         noticeStream.innerHTML = `
           <div class="empty-state">
             <h2>${q ? "No matching notices" : "No notices yet ♡"}</h2>
-            <p>${q ? "Try another word." : "Post a notice, attach a photo, or tap the mic."}</p>
+            <p>${q ? "Try another word." : "Post a notice, attach a photo, or record a voice note."}</p>
           </div>`;
         return;
       }
@@ -682,7 +825,7 @@
 
         const tag = document.createElement("span");
         tag.className = "notice-tag";
-        tag.textContent = "Notice";
+        tag.textContent = item.audio_url ? "Voice Notice" : "Notice";
         tags.appendChild(tag);
 
         if (item.pinned) {
@@ -713,6 +856,15 @@
             lightbox.classList.add("open");
           });
           card.appendChild(img);
+        }
+
+        if (item.audio_url) {
+          const audio = document.createElement("audio");
+          audio.className = "notice-audio";
+          audio.controls = true;
+          audio.preload = "metadata";
+          audio.src = item.audio_url;
+          card.appendChild(audio);
         }
 
         if (item.content) {
@@ -772,8 +924,10 @@
       pendingFile = file;
       pendingPreviewUrl = URL.createObjectURL(file);
       previewImg.src = pendingPreviewUrl;
+      previewImg.style.display = "block";
       previewName.textContent = file.name || "Attached photo";
       previewBar.classList.add("show");
+      syncActionButton();
     }
 
     cameraInput.addEventListener("change", (e) => {
@@ -786,48 +940,100 @@
       e.target.value = "";
     });
 
-    removePreviewBtn.addEventListener("click", clearPendingImage);
+    removePreviewBtn.addEventListener("click", clearPendingAttachments);
 
-    async function uploadImage(file) {
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const { error } = await supabaseClient.storage.from(BUCKET_NAME).upload(path, file, {
+    function pickAudioMimeType() {
+      const candidates = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/ogg;codecs=opus"
+      ];
+      for (const type of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(type)) {
+          return type;
+        }
+      }
+      return "";
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        return showToast("Voice recording isn't supported on this browser.");
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = pickAudioMimeType();
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        audioChunks = [];
+        cancelRecordingFlag = false;
+        recSeconds = 0;
+        recTimer.textContent = "0:00";
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          clearInterval(recInterval);
+          stream.getTracks().forEach((t) => t.stop());
+          isRecording = false;
+          recBar.classList.remove("show");
+          syncActionButton();
+
+          if (cancelRecordingFlag || !audioChunks.length) return;
+
+          const actualType = mediaRecorder.mimeType || mimeType || "audio/webm";
+          pendingAudioExt = actualType.includes("mp4") ? "m4a" : actualType.includes("ogg") ? "ogg" : "webm";
+          pendingAudioBlob = new Blob(audioChunks, { type: actualType });
+
+          if (pendingAudioUrl) URL.revokeObjectURL(pendingAudioUrl);
+          pendingAudioUrl = URL.createObjectURL(pendingAudioBlob);
+
+          previewAudio.src = pendingAudioUrl;
+          previewAudio.style.display = "block";
+          previewName.textContent = `Voice note (${formatDuration(recSeconds)})`;
+          previewBar.classList.add("show");
+          syncActionButton();
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        recBar.classList.add("show");
+        syncActionButton();
+        showToast("Recording voice note...");
+
+        recInterval = setInterval(() => {
+          recSeconds += 1;
+          recTimer.textContent = formatDuration(recSeconds);
+        }, 1000);
+      } catch {
+        showToast("Microphone permission denied.");
+      }
+    }
+
+    function stopRecording(cancel = false) {
+      if (!mediaRecorder || !isRecording) return;
+      cancelRecordingFlag = cancel;
+      mediaRecorder.stop();
+    }
+
+    stopRecBtn.addEventListener("click", () => stopRecording(false));
+    cancelRecBtn.addEventListener("click", () => stopRecording(true));
+
+    async function uploadFileToBucket(fileOrBlob, ext, contentType) {
+      const cleanExt = (ext || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${cleanExt}`;
+      const { error } = await supabaseClient.storage.from(BUCKET_NAME).upload(path, fileOrBlob, {
         cacheControl: "3600",
-        upsert: false
+        upsert: false,
+        contentType
       });
       if (error) throw error;
       const { data } = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(path);
       return data.publicUrl;
     }
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      recognition = new SpeechRecognition();
-      recognition.lang = "si-LK";
-      recognition.interimResults = false;
-      recognition.onstart = () => {
-        isRecording = true;
-        micBtn.classList.add("recording");
-        showToast("Listening...");
-      };
-      recognition.onresult = (event) => {
-        const transcript = event.results[0]?.[0]?.transcript || "";
-        if (transcript) {
-          noticeInput.value = noticeInput.value ? `${noticeInput.value} ${transcript}` : transcript;
-          noticeInput.dispatchEvent(new Event("input"));
-        }
-      };
-      recognition.onerror = () => showToast("Mic permission denied or unavailable.");
-      recognition.onend = () => {
-        isRecording = false;
-        micBtn.classList.remove("recording");
-      };
-    }
-
-    micBtn.addEventListener("click", () => {
-      if (!recognition) return showToast("Voice typing isn't supported on this browser.");
-      isRecording ? recognition.stop() : recognition.start();
-    });
 
     searchInput.addEventListener("input", renderNotices);
     clearSearchBtn.addEventListener("click", () => {
@@ -836,33 +1042,55 @@
       searchInput.focus();
     });
 
+    noticeTitleInput.addEventListener("input", syncActionButton);
+
     noticeInput.addEventListener("input", () => {
       noticeInput.style.height = "auto";
       noticeInput.style.height = `${Math.min(noticeInput.scrollHeight, 130)}px`;
+      syncActionButton();
     });
 
     noticeForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const title = noticeTitleInput.value.trim();
-      const content = noticeInput.value.trim();
-      if (!title && !content && !pendingFile) {
-        return showToast("Write a notice or attach a photo first.");
+
+      if (isRecording) {
+        stopRecording(false);
+        return;
       }
 
-      const submitBtn = noticeForm.querySelector(".post-btn");
-      submitBtn.disabled = true;
+      const title = noticeTitleInput.value.trim();
+      const content = noticeInput.value.trim();
+
+      if (!title && !content && !pendingFile && !pendingAudioBlob) {
+        await startRecording();
+        return;
+      }
+
+      submitActionBtn.disabled = true;
 
       try {
         let image_url = null;
+        let audio_url = null;
+
         if (pendingFile) {
-          image_url = await uploadImage(pendingFile);
+          const ext = pendingFile.name.split(".").pop() || "jpg";
+          image_url = await uploadFileToBucket(pendingFile, ext, pendingFile.type || "image/jpeg");
+        }
+
+        if (pendingAudioBlob) {
+          audio_url = await uploadFileToBucket(
+            pendingAudioBlob,
+            pendingAudioExt,
+            pendingAudioBlob.type || "audio/webm"
+          );
         }
 
         const { error } = await supabaseClient.from("notices").insert({
           title,
           content,
           pinned: pinNoticeCheckbox.checked,
-          image_url
+          image_url,
+          audio_url
         });
 
         if (error) throw error;
@@ -871,14 +1099,15 @@
         noticeInput.value = "";
         noticeInput.style.height = "auto";
         pinNoticeCheckbox.checked = false;
-        clearPendingImage();
+        clearPendingAttachments();
 
         await fetchNotices();
         showToast("Notice posted ♡");
       } catch {
-        showToast("Failed to post notice. Check bucket & policies.");
+        showToast("Failed to post notice. Check audio_url column & bucket.");
       } finally {
-        submitBtn.disabled = false;
+        submitActionBtn.disabled = false;
+        syncActionButton();
       }
     });
 
@@ -894,6 +1123,7 @@
       if (e.key === "Escape") lightbox.classList.remove("open");
     });
 
+    syncActionButton();
     fetchNotices();
   </script>
 </body>

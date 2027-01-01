@@ -4,6 +4,9 @@ const startDate = new Date(2025, 7, 12);
 // Preview keys: "01-01", "02-11", "02-14", "05-25", "08-12", or null for live date
 const TEST_SPECIAL_KEY = null;
 
+// Special day card & effects stay active only before 09:00 AM local time
+const SPECIAL_CUTOFF_HOUR = 9;
+
 const SPECIAL_DAYS = {
     "01-01": {
         image: "year.png",
@@ -12,11 +15,11 @@ const SPECIAL_DAYS = {
         subtitle: "A brand new year of love, dreams, and memories for Dinu & Sanu.",
         message: "Happy New Year, Dinu & Sanu!",
         particles: [
-  "✧", "✦", "⋆", "⟡",
-  "✩", "❀", "ꕤ", "♡",
-  "⊹", "˚", "₊", "｡",
-  "❋", "༄", "☾", "❥"
-]
+            "✧", "✦", "⋆", "⟡",
+            "✩", "❀", "ꕤ", "♡",
+            "⊹", "˚", "₊", "｡",
+            "❋", "༄", "☾", "❥"
+        ]
     },
     "02-11": {
         image: "sanu.png",
@@ -25,11 +28,11 @@ const SPECIAL_DAYS = {
         subtitle: "Wishing the sweetest day to our favorite person.",
         message: "Happy Birthday Sanu! ♡",
         particles: [
-  "✧", "✦", "⋆", "⟡",
-  "✩", "❀", "ꕤ", "♡",
-  "⊹", "˚", "₊", "｡",
-  "❋", "༄", "☾", "❥"
-]
+            "✧", "✦", "⋆", "⟡",
+            "✩", "❀", "ꕤ", "♡",
+            "⊹", "˚", "₊", "｡",
+            "❋", "༄", "☾", "❥"
+        ]
     },
     "02-14": {
         image: "valentine.png",
@@ -38,11 +41,11 @@ const SPECIAL_DAYS = {
         subtitle: "Every day feels like Valentine's with you.",
         message: "Happy Valentine's Day!",
         particles: [
-  "✧", "✦", "⋆", "⟡",
-  "✩", "❀", "ꕤ", "♡",
-  "⊹", "˚", "₊", "｡",
-  "❋", "༄", "☾", "❥"
-]
+            "✧", "✦", "⋆", "⟡",
+            "✩", "❀", "ꕤ", "♡",
+            "⊹", "˚", "₊", "｡",
+            "❋", "༄", "☾", "❥"
+        ]
     },
     "05-25": {
         image: "dinu.png",
@@ -51,11 +54,11 @@ const SPECIAL_DAYS = {
         subtitle: "May your day shine as bright as your heart.",
         message: "Happy Birthday Dinu! ♡",
         particles: [
-  "✧", "✦", "⋆", "⟡",
-  "✩", "❀", "ꕤ", "♡",
-  "⊹", "˚", "₊", "｡",
-  "❋", "༄", "☾", "❥"
-]
+            "✧", "✦", "⋆", "⟡",
+            "✩", "❀", "ꕤ", "♡",
+            "⊹", "˚", "₊", "｡",
+            "❋", "༄", "☾", "❥"
+        ]
     },
     "08-12": {
         image: "8-12.png",
@@ -63,10 +66,12 @@ const SPECIAL_DAYS = {
         title: "Happy Anniversary!",
         subtitle: "Celebrating our love story, today and always.",
         message: "Happy Anniversary, My Love!",
-        particles: ["💍", "💞", "🌹", "✧", "✦", "⋆", "⟡",
-  "✩", "❀", "ꕤ", "♡",
-  "⊹", "˚", "₊", "｡",
-  "❋", "༄", "☾", "❥"]
+        particles: [
+            "💍", "💞", "🌹", "✧", "✦", "⋆", "⟡",
+            "✩", "❀", "ꕤ", "♡",
+            "⊹", "˚", "₊", "｡",
+            "❋", "༄", "☾", "❥"
+        ]
     }
 };
 
@@ -88,7 +93,7 @@ function checkPassword() {
         mainContent.style.display = "block";
         passwordInput.value = "";
         window.scrollTo(0, 0);
-        if (activeSpecialConfig && !specialAdShown) {
+        if (activeSpecialConfig && !specialAdShown && isSpecialDayWindowActive()) {
             specialAdShown = true;
             setTimeout(() => openSpecialAd(activeSpecialConfig), 300);
         }
@@ -146,8 +151,15 @@ function updateLoveCounter() {
 updateLoveCounter();
 
 // 3. SPECIAL DAYS & AD
+function isSpecialDayWindowActive(now = new Date()) {
+    return now.getHours() < SPECIAL_CUTOFF_HOUR;
+}
+
 function openSpecialAd(cfg) {
-    if (!cfg) return;
+    if (!cfg || !isSpecialDayWindowActive()) {
+        closeSpecialAd();
+        return;
+    }
     const modal = document.getElementById("specialAdModal");
     if (!modal) return;
     const img = document.getElementById("specialAdImage");
@@ -169,8 +181,9 @@ function closeSpecialAd() {
 
 function applySpecialDay() {
     const now = new Date();
+    const isWindowActive = isSpecialDayWindowActive(now);
     const key = TEST_SPECIAL_KEY || `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    const cfg = SPECIAL_DAYS[key] || null;
+    const cfg = isWindowActive ? (SPECIAL_DAYS[key] || null) : null;
     activeSpecialConfig = cfg;
 
     const banner = document.getElementById("specialBanner");
@@ -179,6 +192,8 @@ function applySpecialDay() {
 
     if (!cfg) {
         if (banner) banner.hidden = true;
+        closeSpecialAd();
+        sessionStorage.removeItem("dinuSanuShowSpecialAd");
         return;
     }
 
@@ -213,6 +228,7 @@ function applySpecialDay() {
     }
 }
 applySpecialDay();
+setInterval(applySpecialDay, 30000);
 
 document.getElementById("closeSpecialAd")?.addEventListener("click", closeSpecialAd);
 document.getElementById("specialAdAction")?.addEventListener("click", closeSpecialAd);

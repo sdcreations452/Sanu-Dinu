@@ -106,6 +106,46 @@
         opacity: 0;
       }
     }
+        /* Keep start date boxes on a single row on all phones */
+    .date-box {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .start-date-boxes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: clamp(4px, 1.8vw, 12px);
+      width: 100%;
+    }
+
+    .date-unit-box {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 110px;
+      padding: clamp(8px, 2.2vw, 12px) clamp(6px, 2vw, 12px);
+      box-sizing: border-box;
+    }
+
+    .date-unit-box .unit-num {
+      font-size: clamp(1rem, 4.8vw, 1.5rem);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .date-unit-box .unit-label {
+      font-size: clamp(0.6rem, 2.3vw, 0.75rem);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .date-dot {
+      flex: 0 0 auto;
+      font-size: clamp(0.75rem, 3vw, 1rem);
+    }
+
   </style>
 </head>
 <body>

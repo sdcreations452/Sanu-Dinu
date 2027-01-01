@@ -310,15 +310,30 @@
       opacity: 1;
     }
 
-    /* Attachment preview */
+    /* Notice composer (WhatsApp-style) */
+    .composer-box {
+      position: sticky;
+      bottom: 10px;
+      z-index: 20;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Attachment preview (inside composer, above text bar) */
     .preview-bar {
       display: none;
       align-items: center;
       gap: 10px;
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
+      background: rgba(16, 12, 24, 0.56);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 8px 12px;
       flex-wrap: wrap;
     }
@@ -328,10 +343,10 @@
     }
 
     .preview-bar img {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 10px;
     }
 
     .preview-info {
@@ -344,16 +359,15 @@
       gap: 4px;
     }
 
-    /* Recording banner */
+    /* Recording banner (inside composer, above text bar) */
     .rec-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 72, 128, 0.22);
-      border: 1px solid rgba(255, 142, 199, 0.5);
-      backdrop-filter: blur(12px);
-      border-radius: 14px;
+      background: rgba(255, 72, 128, 0.24);
+      border: 1px solid rgba(255, 142, 199, 0.55);
+      border-radius: 16px;
       padding: 8px 14px;
       font-size: 12.5px;
     }
@@ -370,22 +384,6 @@
       display: inline-block;
       margin-right: 6px;
       animation: pulse 1s infinite;
-    }
-
-    /* Notice composer (WhatsApp-style) */
-    .composer-box {
-      position: sticky;
-      bottom: 10px;
-      z-index: 20;
-      background: var(--bg-panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 8px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
     .composer-top {
@@ -519,7 +517,7 @@
     .status-toast {
       position: fixed;
       left: 50%;
-      bottom: 130px;
+      bottom: 145px;
       transform: translateX(-50%);
       background: rgba(24, 19, 31, 0.92);
       border: 1px solid var(--border);
@@ -591,24 +589,24 @@
 
     <main id="noticeStream" class="notice-stream" aria-live="polite"></main>
 
-    <div id="recBar" class="rec-bar">
-      <span><span class="rec-dot"></span>Recording voice note... <strong id="recTimer">0:00</strong></span>
-      <div style="display:flex;gap:10px;">
-        <button type="button" id="cancelRecBtn" class="notice-btn">Cancel</button>
-        <button type="button" id="stopRecBtn" class="notice-btn">Stop</button>
-      </div>
-    </div>
-
-    <div id="previewBar" class="preview-bar">
-      <img id="previewImg" src="" alt="Attachment preview" style="display:none;">
-      <div class="preview-info">
-        <span id="previewName">Attachment ready</span>
-        <audio id="previewAudio" controls style="display:none;height:32px;width:100%;"></audio>
-      </div>
-      <button type="button" id="removePreviewBtn" class="notice-btn">Remove</button>
-    </div>
-
     <form id="noticeForm" class="composer-box">
+      <div id="recBar" class="rec-bar">
+        <span><span class="rec-dot"></span>Recording voice note... <strong id="recTimer">0:00</strong></span>
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="cancelRecBtn" class="notice-btn">Cancel</button>
+          <button type="button" id="stopRecBtn" class="notice-btn">Stop</button>
+        </div>
+      </div>
+
+      <div id="previewBar" class="preview-bar">
+        <img id="previewImg" src="" alt="Attachment preview" style="display:none;">
+        <div class="preview-info">
+          <span id="previewName">Attachment ready</span>
+          <audio id="previewAudio" controls style="display:none;height:32px;width:100%;"></audio>
+        </div>
+        <button type="button" id="removePreviewBtn" class="notice-btn">Remove</button>
+      </div>
+
       <div class="composer-top">
         <input type="text" id="noticeTitleInput" class="notice-title-input" placeholder="Notice title (optional, e.g., Anniversary Plan)..." maxlength="90">
         <label class="pin-toggle">
